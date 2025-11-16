@@ -1,0 +1,78 @@
+import React from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext.jsx";
+import ProtectedRoute from "../components/ProtectedRoute.jsx";
+import Forbidden from "../pages/Forbidden.jsx";
+
+import Login from "../pages/client/ClientLogin.jsx";
+import TrainerLogin from "../pages/trainer/TrainerLogin.jsx";
+
+// TRAINER
+import TrainerDashboard from "../pages/trainer/TrainerDashboard";
+
+// CLIENT
+import ClientDashboard from "../pages/client/ClientDashboard";
+import ClientLogin from "../pages/client/ClientLogin.jsx";
+
+function AppRoutes() {
+  const { user, initializing } = useAuth();
+
+  if (initializing) return <div>Loading...</div>;
+
+  if (!user) {
+    return (
+      <Routes>
+        <Route path="/login" element={<ClientLogin/>} />
+        <Route path="*" element={<Navigate to="/login" replace />} />
+        <Route path="/trainer-login" element={<TrainerLogin/>}/>
+      </Routes>
+    );
+  }
+
+  return (
+    <Routes>
+      <Route
+        path="/"
+        element={
+          user.role === "trainer"
+            ? <Navigate to="/trainer/dashboard" replace />
+            : <Navigate to="/client/dashboard" replace />
+        }
+      />
+
+      {/* TRAINER ROUTES */}
+      {user.role === "trainer" && (
+        <>
+          <Route
+            path="/trainer/dashboard"
+            element={
+              <ProtectedRoute requireRole="trainer">
+                <TrainerDashboard />
+              </ProtectedRoute>
+            }
+          />
+        </>
+      )}
+
+      {/* CLIENT ROUTES */}
+      {user.role === "client" && (
+        <>
+          <Route
+            path="/client/dashboard"
+            element={
+              <ProtectedRoute requireRole="client">
+                <ClientDashboard />
+              </ProtectedRoute>
+            }
+          />
+        </>
+      )}
+      
+      <Route path="/forbidden" element={<Forbidden />} />
+      {/* fallback */}
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}
+
+export default AppRoutes;
