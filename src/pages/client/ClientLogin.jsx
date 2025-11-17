@@ -75,7 +75,7 @@ const TainerLogin = () => {
                 <label className="block mb-4">
                   <input
                     className="mt-2 block w-full px-4 py-3 rounded-md bg-gray-800 border border-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 placeholder:text-gray-500 text-white"
-                    placeholder="Email Address"
+                    placeholder="Username"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                   />

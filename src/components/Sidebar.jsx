@@ -67,9 +67,8 @@ export default function Sidebar({ open = true, onClose = () => {} }) {
   return (
     <>
       {/* Desktop: static sidebar */}
-      <aside className="hidden lg:block relative z-20" style={{ width: 256 }}>
-        <div className="absolute inset-y-0 left-0 w-64 bg-[#053030]/80" aria-hidden />
-        <div className="relative z-10">{panel}</div>
+      <aside className="hidden lg:block sticky top-0 h-screen z-30" style={{ width: 256 }}>
+        <div className="h-full bg-black/45 backdrop-blur-lg">{panel}</div>
       </aside>
 
       {/* Mobile drawer */}
@@ -92,7 +91,7 @@ export default function Sidebar({ open = true, onClose = () => {} }) {
           role="dialog"
           aria-modal="true"
         >
-          <div className="h-full bg-[#053030]/90">
+          <div className="h-full bg-black/70 backdrop-blur-xl">
             {panel}
           </div>
         </div>
