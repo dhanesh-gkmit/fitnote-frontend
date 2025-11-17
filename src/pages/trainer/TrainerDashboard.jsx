@@ -5,6 +5,7 @@ import Sidebar from "../../components/Sidebar";
 import Topbar from "../../components/Topbar";
 import Toast from "../../components/Toast";
 import { useAuth } from "../../context/AuthContext";
+import { navItems } from "../../config/navItems";
 import { useClients } from "../../context/ClientsContext";
 import { createClient, deleteClient } from "../../services/clientService";
 import {

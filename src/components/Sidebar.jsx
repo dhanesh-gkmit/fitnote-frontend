@@ -1,10 +1,9 @@
-// src/components/Sidebar.jsx
 import React from "react";
 import { NavLink, useLocation } from "react-router-dom";
+import { navItems } from "../config/navItems";
 
 function normalizePath(p) {
   if (!p) return "/";
-  // remove trailing slashes (except root)
   return p === "/" ? "/" : p.replace(/\/+$/, "");
 }
 
@@ -25,25 +24,24 @@ export default function Sidebar({ open = true, onClose = () => {} }) {
 
       <nav className="flex-1" aria-label="Trainer navigation">
         <ul className="space-y-2">
-          {[
-            { to: "/trainer/clients", label: "All Clients" },
-            { to: "/trainer/clients/add", label: "Add Client" },
-            { to: "/trainer/create-workout", label: "Create Workout" },
-            { to: "/trainer/create-diet", label: "Create Diet" },
-            { to: "/trainer/workouts", label: "All Workouts" },
-            { to: "/trainer/templates", label: "All Diet Templates" },
-          ].map((item) => {
-            const to = normalizePath(item.to);
+          {navItems.map((it) => {
+            const to = normalizePath(it.to);
+
+            const active =
+              current === to ||
+              (to !== "/" && current.startsWith(to + "/")) ||
+              current.startsWith(to);
+
             const highlighted = selectedItem === to;
 
             return (
-              <li key={item.to}>
+              <li key={it.to}>
                 <NavLink
-                  to={item.to}
+                  to={it.to}
                   className={() =>
                     [
                       "block px-4 py-3 rounded text-sm font-medium transition-colors",
-                      highlighted
+                      active || highlighted
                         ? "bg-[#15e38a] text-black"
                         : "text-[#9bd8c4] hover:bg-[#0b524e]",
                     ].join(" ")
@@ -52,9 +50,9 @@ export default function Sidebar({ open = true, onClose = () => {} }) {
                     setSelectedItem(to);
                     onClose();
                   }}
-                  aria-current={highlighted ? "page" : undefined}
+                  aria-current={active ? "page" : undefined}
                 >
-                  {item.label}
+                  {it.label}
                 </NavLink>
               </li>
             );
@@ -66,12 +64,17 @@ export default function Sidebar({ open = true, onClose = () => {} }) {
 
   return (
     <>
-      {/* Desktop: static sidebar */}
-      <aside className="hidden lg:block sticky top-0 h-screen z-30" style={{ width: 256 }}>
-        <div className="h-full bg-black/45 backdrop-blur-lg">{panel}</div>
+      {/* Desktop Sidebar */}
+      <aside className="hidden lg:block relative z-20" style={{ width: 256 }}>
+        <div
+          className="absolute inset-y-0 left-0 w-64"
+          style={{ backgroundColor: "#053030" }}
+          aria-hidden
+        />
+        <div className="relative z-10">{panel}</div>
       </aside>
 
-      {/* Mobile drawer */}
+      {/* Mobile Sidebar */}
       <div
         className={`lg:hidden fixed inset-0 z-30 transition-opacity ${
           open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
@@ -91,7 +94,7 @@ export default function Sidebar({ open = true, onClose = () => {} }) {
           role="dialog"
           aria-modal="true"
         >
-          <div className="h-full bg-black/70 backdrop-blur-xl">
+          <div className="h-full" style={{ backgroundColor: "#053030" }}>
             {panel}
           </div>
         </div>

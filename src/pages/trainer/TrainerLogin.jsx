@@ -16,25 +16,25 @@ const TainerLogin = () => {
 
   const [toast, setToast] = useState(null);
 
-const handleSubmit = async (e) => {
-  e.preventDefault();
-  setErr(null);
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setErr(null);
 
-  try {
-    const { message, user } = await login(username, password, "trainer");
-    setToast({ message: message || "Login successful", type: "success" });
+    try {
+      const { message, user } = await login(username, password, "trainer");
+      setToast({ message: message || "Login successful", type: "success" });
 
-    setTimeout(() => navigate("/trainer/clients", { replace: true }), 700);
-  } catch (err) {
-    const serverMsg =
-      err?.response?.data?.msg ||
-      err?.response?.data?.message ||
-      err?.message ||
-      "Login failed";
+      setTimeout(() => navigate("/trainer/clients", { replace: true }), 700);
+    } catch (err) {
+      const serverMsg =
+        err?.response?.data?.msg ||
+        err?.response?.data?.message ||
+        err?.message ||
+        "Login failed";
 
-    setToast({ message: serverMsg, type: "error" });
-  }
-};
+      setToast({ message: serverMsg, type: "error" });
+    }
+  };
 
   return (
     <>
