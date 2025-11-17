@@ -2,10 +2,8 @@ import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 
-// Background image import
 import bg from "../../assets/backgroundImage.png";
 
-// Toast component
 import Toast from "../../components/Toast";
 
 const TainerLogin = () => {
@@ -18,20 +16,25 @@ const TainerLogin = () => {
 
   const [toast, setToast] = useState(null);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setErr(null);
+const handleSubmit = async (e) => {
+  e.preventDefault();
+  setErr(null);
 
-    try {
-      await login(username, password, "trainer");
+  try {
+    const { message, user } = await login(username, password, "trainer");
+    setToast({ message: message || "Login successful", type: "success" });
 
-      setToast({ message: "Login Successful!", type: "success" });
+    setTimeout(() => navigate("/trainer/dashboard", { replace: true }), 700);
+  } catch (err) {
+    const serverMsg =
+      err?.response?.data?.msg ||
+      err?.response?.data?.message ||
+      err?.message ||
+      "Login failed";
 
-      setTimeout(() => navigate("/", { replace: true }), 800);
-    } catch (error) {
-      setToast({ message: "Invalid Credentials", type: "error" });
-    }
-  };
+    setToast({ message: serverMsg, type: "error" });
+  }
+};
 
   return (
     <>

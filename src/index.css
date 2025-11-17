@@ -1,8 +1,17 @@
 @import "tailwindcss";
-html, body, #root {
-  height: 100%;
-  margin: 0;
-  overflow: hidden;
+
+html, body {
+  overflow-x: auto;   /* page side scroll naa ho */
+  overflow-y: auto;     /* normal vertical scroll rahe */
+}
+
+body {
+  /* Full-app background image */
+  background-image: url("./assets/backgroundImage.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
 }
 
 @keyframes slideIn {

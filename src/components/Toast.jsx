@@ -1,20 +1,13 @@
 import React, { useEffect } from "react";
 
-/**
- * Responsive Toast
- * - centered top
- * - responsive width (90% on very small screens, up to max 520px)
- * - icon for success/error
- * - auto-dismiss and manual close
- */
 const Toast = ({ message, type = "error", onClose }) => {
   useEffect(() => {
-    const t = setTimeout(() => onClose?.(), 3000);
+    const t = setTimeout(() => onClose?.(), 2000);
     return () => clearTimeout(t);
   }, [onClose]);
 
   const isSuccess = type === "success";
-
+ 
   return (
     <div
       role="status"

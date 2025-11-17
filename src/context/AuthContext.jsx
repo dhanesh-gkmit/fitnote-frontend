@@ -36,10 +36,18 @@ export const AuthProvider = ({ children }) => {
     })();
   }, []);
 
-  const handleLogin = async (username, password,role) => {
-    const u = await login(username, password,role);
-    setUser(u);
-    return u;
+  const handleLogin = async (username, password, role) => {
+    const { message, accessToken, user: userObj } = await login(
+      username,
+      password,
+      role
+    );
+
+    // ensure context stores the actual user object (with role, etc.)
+    setUser(userObj || null);
+
+    // keep return shape compatible with existing callers
+    return { message, accessToken, user: userObj };
   };
 
   const handleLogout = async () => {

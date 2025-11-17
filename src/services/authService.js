@@ -1,15 +1,19 @@
 import API from "../api";
 
-export const login = async (username, password,role) => {
-  const res = await API.post("/auth/login", { username, password,role });
+export const login = async (username, password, role) => {
+  const res = await API.post("/auth/login", { username, password, role });
 
-  const { accessToken, user } = res.data;
+  const { message, accessToken, user } = res.data;
 
-  if (accessToken) localStorage.setItem("token", accessToken);
+  if (accessToken) {
+    localStorage.setItem("token", accessToken);
+    localStorage.setItem("accessToken", accessToken);
+  }
   if (user) localStorage.setItem("user", JSON.stringify(user));
 
-  return user;
+  return { message, accessToken, user };
 };
+
 
 export const logout = async () => {
   try {
@@ -17,6 +21,7 @@ export const logout = async () => {
   } catch (e) {}
 
   localStorage.removeItem("token");
+  localStorage.removeItem("accessToken");
   localStorage.removeItem("user");
 };
 

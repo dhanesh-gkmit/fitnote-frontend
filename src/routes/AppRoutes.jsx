@@ -35,7 +35,7 @@ function AppRoutes() {
         path="/"
         element={
           user.role === "trainer"
-            ? <Navigate to="/trainer/dashboard" replace />
+            ? <Navigate to="/trainer/clients" replace />
             : <Navigate to="/client/dashboard" replace />
         }
       />
@@ -43,14 +43,25 @@ function AppRoutes() {
       {/* TRAINER ROUTES */}
       {user.role === "trainer" && (
         <>
-          <Route
-            path="/trainer/dashboard"
-            element={
-              <ProtectedRoute requireRole="trainer">
-                <TrainerDashboard />
-              </ProtectedRoute>
-            }
-          />
+          {[
+            "/trainer/dashboard",
+            "/trainer/clients",
+            "/trainer/clients/add",
+            "/trainer/create-workout",
+            "/trainer/create-diet",
+            "/trainer/workouts",
+            "/trainer/templates",
+          ].map((path) => (
+            <Route
+              key={path}
+              path={path}
+              element={
+                <ProtectedRoute requireRole="trainer">
+                  <TrainerDashboard />
+                </ProtectedRoute>
+              }
+            />
+          ))}
         </>
       )}
 
