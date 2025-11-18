@@ -14,7 +14,6 @@ export const login = async (username, password, role) => {
   return { message, accessToken, user };
 };
 
-
 export const logout = async () => {
   try {
     await API.post("/auth/logout");

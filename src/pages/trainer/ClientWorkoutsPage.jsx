@@ -135,7 +135,7 @@ export default function ClientWorkoutsPage() {
 
               <ClientInfoCard client={client} />
 
-              <div className="space-y-6">
+              <div className="space-y-6 max-h-[75vh] overflow-y-auto">
                 {workoutsByDay.map(({ day, workouts }) => (
                   <div key={day} className="rounded-2xl border border-white/10 bg-black/45 backdrop-blur-lg p-6">
                     <h2 className="text-xl font-semibold text-[#d7f7ec] mb-4">{day}</h2>

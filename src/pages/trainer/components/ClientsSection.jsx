@@ -14,7 +14,7 @@ export default function ClientsSection({ headingLabel, clients = [], loading, on
 
       <div className="mt-6">
         <div className="w-full rounded-2xl bg-black/40 border border-white/10 backdrop-blur-lg">
-          <div className="max-h-96 overflow-x-auto overflow-y-auto w-full [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+          <div className="h-[45rem] overflow-x-auto overflow-y-auto w-full [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
             <table className="min-w-[720px] w-full table-fixed">
               <thead>
                 <tr>

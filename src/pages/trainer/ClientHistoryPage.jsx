@@ -114,7 +114,7 @@ export default function ClientHistoryPage() {
                   <p className="text-[#9bd8c4]">No workout history available for this client.</p>
                 </div>
               ) : (
-                <div className="space-y-6">
+                <div className="space-y-6 max-h-[75vh] overflow-y-auto">
                   {workoutHistory.map((history) => {
               const workout = history.workout;
               const performedDate = history.performed_date

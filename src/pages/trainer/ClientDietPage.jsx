@@ -75,7 +75,7 @@ export default function ClientDietPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex bg-transparent">
+      <div className="max-h-[75vh] overflow-y-auto flex bg-transparent">
         <Sidebar open={isMobileSidebarOpen} onClose={() => setIsMobileSidebarOpen(false)} />
         <div className="flex-1 flex flex-col min-h-screen">
           <div className="flex-1 overflow-y-auto">

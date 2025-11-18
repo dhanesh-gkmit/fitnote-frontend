@@ -16,6 +16,9 @@ import ClientHistoryPage from "../pages/trainer/ClientHistoryPage";
 // CLIENT
 import ClientDashboard from "../pages/client/ClientDashboard";
 import ClientLogin from "../pages/client/ClientLogin.jsx";
+import AssignedWorkoutsPage from "../pages/client/AssignedWorkoutsPage";
+import AssignedDietsPage from "../pages/client/AssignedDietsPage";
+import PastWorkoutsPage from "../pages/client/PastWorkoutsPage";
 
 function AppRoutes() {
   const { user, initializing } = useAuth();
@@ -25,9 +28,9 @@ function AppRoutes() {
   if (!user) {
     return (
       <Routes>
-        <Route path="/login" element={<ClientLogin/>} />
+        <Route path="/login" element={<ClientLogin />} />
         <Route path="*" element={<Navigate to="/login" replace />} />
-        <Route path="/trainer-login" element={<TrainerLogin/>}/>
+        <Route path="/trainer-login" element={<TrainerLogin />} />
       </Routes>
     );
   }
@@ -37,9 +40,11 @@ function AppRoutes() {
       <Route
         path="/"
         element={
-          user.role === "trainer"
-            ? <Navigate to="/trainer/clients" replace />
-            : <Navigate to="/client/dashboard" replace />
+          user.role === "trainer" ? (
+            <Navigate to="/trainer/clients" replace />
+          ) : (
+            <Navigate to="/client/assigned-workouts" replace />
+          )
         }
       />
 
@@ -103,9 +108,33 @@ function AppRoutes() {
               </ProtectedRoute>
             }
           />
+          <Route
+            path="/client/assigned-workouts"
+            element={
+              <ProtectedRoute requireRole="client">
+                <AssignedWorkoutsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/client/assigned-diets"
+            element={
+              <ProtectedRoute requireRole="client">
+                <AssignedDietsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/client/past-workouts"
+            element={
+              <ProtectedRoute requireRole="client">
+                <PastWorkoutsPage />
+              </ProtectedRoute>
+            }
+          />
         </>
       )}
-      
+
       <Route path="/forbidden" element={<Forbidden />} />
       {/* fallback */}
       <Route path="*" element={<Navigate to="/" replace />} />

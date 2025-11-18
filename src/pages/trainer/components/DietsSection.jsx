@@ -7,6 +7,7 @@ export default function DietsSection({
   dietsLoading,
   onAssign,
   onEdit,
+  onDelete,
 }) {
   return (
     <section aria-labelledby="diets-heading">
@@ -17,7 +18,7 @@ export default function DietsSection({
         <div className="text-sm text-[#9bd8c4]">Total: {diets.length}</div>
       </div>
 
-      <div className="mt-6 space-y-5">
+      <div className="mt-6 space-y-5 max-h-[75vh] overflow-y-auto">
         {dietsLoading ? (
           <div className="p-6 text-center text-[#9bd8c4]">Loading diets…</div>
         ) : diets.length === 0 ? (
@@ -49,6 +50,13 @@ export default function DietsSection({
                     className="self-start rounded-lg border border-[#4ade80] px-4 py-2 text-sm font-semibold text-[#4ade80] hover:bg-[#4ade80]/10"
                   >
                     Edit
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onDelete?.(diet)}
+                    className="self-start rounded-lg border border-red-400 px-4 py-2 text-sm font-semibold text-red-400 hover:bg-red-400/10"
+                  >
+                    Delete
                   </button>
                 </div>
               </div>
