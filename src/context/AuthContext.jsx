@@ -1,13 +1,13 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { login, logout, getMe } from "../services/authService";
 import { getAccessToken, setAccessToken, clearAuth } from "../api"; 
-
+import { getAccessToken,setAccessToken } from "../api";
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem("user"));
+      return JSON.parse(getAccessToken());
     } catch {
       return null;
     }
@@ -28,7 +28,7 @@ export const AuthProvider = ({ children }) => {
       try {
         const me = await getMe();
         setUser(me);
-        localStorage.setItem("user", JSON.stringify(me));
+        setAccessToken(me)
       } catch (err) {
         clearAuth(); 
         setUser(null);
@@ -46,7 +46,7 @@ export const AuthProvider = ({ children }) => {
     setAccessToken(accessToken);
 
     setUser(loggedInUser);
-    localStorage.setItem("user", JSON.stringify(loggedInUser));
+    setAccessToken(loggedInUser)
 
     return loggedInUser;
   };

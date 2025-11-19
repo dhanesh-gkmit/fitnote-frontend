@@ -7,7 +7,7 @@ import backgroundImage from "../../assets/backgroundImage.png";
 
 // Toast component
 import Toast from "../../components/Toast";
-
+import { ROUTES } from "../../routes/AppRoutes";
 const TainerLogin = () => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -101,7 +101,7 @@ const TainerLogin = () => {
 
                 <div className="flex items-center justify-between mt-4 text-xs text-gray-400">
                   <Link
-                    to="/login"
+                    to={`${ROUTES.CLIENT_LOGIN}`}
                     className="flex items-center gap-1 text-green-400 font-medium relative group cursor-pointer"
                   >
                     <span>Log in as User</span>

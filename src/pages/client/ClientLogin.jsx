@@ -7,6 +7,7 @@ import bg from "../../assets/backgroundImage.png";
 
 // Toast component
 import Toast from "../../components/Toast";
+import { ROUTES } from "../../routes/AppRoutes";
 
 const TainerLogin = () => {
   const [username, setUsername] = useState("");
@@ -27,7 +28,7 @@ const TainerLogin = () => {
 
       setToast({ message: "Login Successful!", type: "success" });
 
-      setTimeout(() => navigate("/", { replace: true }), 800);
+      navigate(ROUTES.ROOT)
     } catch (error) {
       setToast({ message: "Invalid Credentials", type: "error" });
     }

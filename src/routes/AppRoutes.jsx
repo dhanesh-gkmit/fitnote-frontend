@@ -11,7 +11,7 @@ import TrainerDashboard from "../pages/trainer/TrainerDashboard";
 import ClientDashboard from "../pages/client/ClientDashboard";
 
 //CONSTANTS IN THE SAME FILE
-const ROUTES = {
+export const ROUTES = {
   CLIENT_LOGIN: "/login",
   TRAINER_LOGIN: "/trainer-login",
 
@@ -23,7 +23,7 @@ const ROUTES = {
   NOT_FOUND: "*",
 };
 
-const ROLES = {
+export const ROLES = {
   CLIENT: "client",
   TRAINER: "trainer",
 };

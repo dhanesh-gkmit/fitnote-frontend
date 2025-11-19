@@ -2,10 +2,10 @@ import React from "react";
 import { Navigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { login } from "../services/authService";
-
+import { ROUTES } from "../routes/AppRoutes";
 const protectedRoutePaths={
-       login:"/login",
-       forbidden:"/forbidden"
+       login:ROUTES.CLIENT_LOGIN,
+       forbidden:ROUTES.FORBIDDEN
 }
 
 
