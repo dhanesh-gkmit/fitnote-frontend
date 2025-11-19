@@ -43,10 +43,8 @@ export const AuthProvider = ({ children }) => {
       role
     );
 
-    // ensure context stores the actual user object (with role, etc.)
     setUser(userObj || null);
 
-    // keep return shape compatible with existing callers
     return { message, accessToken, user: userObj };
   };
 

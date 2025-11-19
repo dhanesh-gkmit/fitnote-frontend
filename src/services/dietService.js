@@ -32,3 +32,11 @@ export async function updateDiet(trainerId, dietId, payload) {
   const res = await API.patch(`/api/trainers/${trainerId}/schedules/${dietId}`, payload);
   return res.data;
 }
+
+export async function deleteDietSchedule(trainerId, dietId) {
+  if (!trainerId || !dietId) throw new Error("trainerId and dietId are required");
+  const res = await API.delete(`/api/trainers/${trainerId}/schedules/${dietId}`);
+  return res.data;
+}
+
+

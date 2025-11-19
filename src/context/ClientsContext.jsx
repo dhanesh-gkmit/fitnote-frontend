@@ -21,7 +21,7 @@ export function ClientsProvider({ children }) {
       setLoading(false);
       return;
     }
-
+    
     setLoading(true);
     setError(null);
 
