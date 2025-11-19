@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { login, logout, getMe } from "../services/authService";
+import { getAccessToken, setAccessToken, clearAuth } from "../api"; 
 
 const AuthContext = createContext(null);
 
@@ -14,9 +15,10 @@ export const AuthProvider = ({ children }) => {
 
   const [initializing, setInitializing] = useState(true);
 
+
   useEffect(() => {
     (async () => {
-      const existingToken = localStorage.getItem("token");
+      const existingToken = getAccessToken(); 
 
       if (!existingToken) {
         setInitializing(false);
@@ -28,30 +30,30 @@ export const AuthProvider = ({ children }) => {
         setUser(me);
         localStorage.setItem("user", JSON.stringify(me));
       } catch (err) {
-        localStorage.removeItem("token");
-        localStorage.removeItem("user");
+        clearAuth(); 
         setUser(null);
       }
+
       setInitializing(false);
     })();
   }, []);
 
   const handleLogin = async (username, password, role) => {
-    const { message, accessToken, user: userObj } = await login(
-      username,
-      password,
-      role
-    );
+    const res = await login(username, password, role);
 
-    // ensure context stores the actual user object (with role, etc.)
-    setUser(userObj || null);
+    const { user: loggedInUser, accessToken } = res;
 
-    // keep return shape compatible with existing callers
-    return { message, accessToken, user: userObj };
+    setAccessToken(accessToken);
+
+    setUser(loggedInUser);
+    localStorage.setItem("user", JSON.stringify(loggedInUser));
+
+    return loggedInUser;
   };
 
   const handleLogout = async () => {
     await logout();
+    clearAuth();
     setUser(null);
   };
 
@@ -70,4 +72,3 @@ export const AuthProvider = ({ children }) => {
 };
 
 export const useAuth = () => useContext(AuthContext);
-
