@@ -1,0 +1,67 @@
+// src/pages/trainer/components/AssignDietModal.jsx
+import React from "react";
+
+export default function AssignDietModal({
+  modal,
+  assigningClientId,
+  onClose,
+  onAssign,
+}) {
+  if (!modal.open) return null;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center px-4 py-4">
+      <div className="absolute inset-0 bg-black/70" onClick={onClose} />
+      <div className="relative z-50 w-full max-w-3xl rounded-2xl border border-white/10 bg-[#020c0b]/95 p-4 sm:p-6 md:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="flex-1 min-w-0">
+            <h2 className="text-xl sm:text-2xl font-semibold text-[#d7f7ec] break-words">
+              Assign diet: {modal.diet?.name}
+            </h2>
+            {modal.diet?.goal && (
+              <p className="text-sm text-[#9bd8c4] mt-1 break-words">{modal.diet.goal}</p>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="text-sm text-[#9bd8c4] hover:text-white whitespace-nowrap"
+          >
+            Close
+          </button>
+        </div>
+
+        <div className="mt-6 space-y-4">
+          {modal.loading ? (
+            <div className="p-6 text-center text-[#9bd8c4]">Loading clients…</div>
+          ) : modal.clients.length === 0 ? (
+            <div className="p-6 text-center text-[#9bd8c4]">
+              All clients already have a diet assigned.
+            </div>
+          ) : (
+            modal.clients.map((client) => (
+              <div
+                key={client._id}
+                className="rounded-xl border border-[#0f544f] bg-[#052a28]/60 p-3 sm:p-4 flex flex-col gap-3 md:flex-row md:items-center"
+              >
+                <div className="flex-1 min-w-0">
+                  <p className="text-[#d7f7ec] font-semibold break-words">{client.full_name}</p>
+                  <p className="text-xs text-[#9bd8c4]">This client has no diet assigned.</p>
+                </div>
+
+                <button
+                  type="button"
+                  className="w-full md:w-auto rounded-lg bg-[#15e38a] px-4 py-2 text-sm font-semibold text-black hover:bg-[#12c977] disabled:opacity-50"
+                  onClick={() => onAssign(client._id)}
+                  disabled={assigningClientId === client._id}
+                >
+                  {assigningClientId === client._id ? "Assigning…" : "Assign"}
+                </button>
+              </div>
+            ))
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
