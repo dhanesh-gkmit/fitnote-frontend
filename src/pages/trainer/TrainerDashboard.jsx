@@ -1,7 +1,8 @@
 import React from 'react'
 import { useAuth } from '../../context/AuthContext'
 const TrainerDashboard = () => {
-    const {logout}=useAuth()
+  
+  const {logout}=useAuth()
   return (
     <div>
       welcome trainer

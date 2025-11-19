@@ -13,7 +13,7 @@ const refreshInstance = axios.create({
 });
 
 const getAccessToken = () => localStorage.getItem("token");
-const setAccessToken = (t) => localStorage.setItem("token", t);
+const setAccessToken = (token) => localStorage.setItem("token", token);
 const clearAuth = () => {
   localStorage.removeItem("token");
   localStorage.removeItem("user");
@@ -26,29 +26,32 @@ API.interceptors.request.use((config) => {
   try {
     const user = JSON.parse(localStorage.getItem("user"));
     if (user?.role) config.headers["x-user-role"] = user.role;
-  } catch (e) {}
+  } catch {}
 
   return config;
 });
 
 let isRefreshing = false;
 let failedQueue = [];
-
+// Process all requests waiting in the queue after token refresh
 const processQueue = (error, token = null) => {
-  failedQueue.forEach(prom => {
-    if (error) prom.reject(error);
-    else prom.resolve(token);
+  failedQueue.forEach((p) => {
+    if (error) p.reject(error);
+    else p.resolve(token);
   });
   failedQueue = [];
 };
 
 API.interceptors.response.use(
   (response) => response,
+
   async (error) => {
     const originalRequest = error.config;
+
     if (!error.response) return Promise.reject(error);
     if (error.response.status !== 401) return Promise.reject(error);
     if (originalRequest._retry) return Promise.reject(error);
+
     originalRequest._retry = true;
 
     if (isRefreshing) {
@@ -66,14 +69,15 @@ API.interceptors.response.use(
     isRefreshing = true;
 
     try {
-      const r = await refreshInstance.post("/auth/refresh");
-      const newAccessToken = r.data?.accessToken;
+      const refreshRes = await refreshInstance.post("/auth/refresh");
+      const newAccessToken = refreshRes.data?.accessToken;
+
       if (!newAccessToken) throw new Error("No access token in refresh response");
 
       setAccessToken(newAccessToken);
-
       originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
       processQueue(null, newAccessToken);
+
       return API(originalRequest);
     } catch (err) {
       processQueue(err, null);
