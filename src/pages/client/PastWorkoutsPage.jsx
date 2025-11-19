@@ -152,30 +152,52 @@ export default function PastWorkoutsPage() {
                                     return arr.join(" / ");
                                   };
 
+                                  // Support both snake_case and camelCase for backward compatibility
+                                  const exerciseName =
+                                    log.exercise_name ||
+                                    log.exerciseName ||
+                                    "-";
+                                  const plannedSets =
+                                    log.planned_sets ?? log.plannedSets ?? "-";
+                                  const attainedSets =
+                                    log.attained_sets ??
+                                    log.attainedSets ??
+                                    "-";
+                                  const plannedWeights =
+                                    log.planned_weights ||
+                                    log.plannedWeights ||
+                                    [];
+                                  const attainedWeights =
+                                    log.attained_weights ||
+                                    log.attainedWeights ||
+                                    [];
+                                  const plannedReps =
+                                    log.planned_reps || log.plannedReps || [];
+                                  const attainedReps =
+                                    log.attained_reps || log.attainedReps || [];
+
                                   return (
                                     <tr key={idx} className="hover:bg-white/5">
                                       <td className="border border-white/10 px-2 sm:px-4 py-2 text-[#d7f7ec] break-words">
-                                        {log.exerciseName ||
-                                          log.exercise_name ||
-                                          "-"}
+                                        {exerciseName}
                                       </td>
                                       <td className="border border-white/10 px-2 sm:px-4 py-2 text-center text-[#9bd8c4]">
-                                        {log.plannedSets ?? "-"}
+                                        {plannedSets}
                                       </td>
                                       <td className="border border-white/10 px-2 sm:px-4 py-2 text-center text-[#15e38a] font-medium">
-                                        {log.attainedSets ?? "-"}
+                                        {attainedSets}
                                       </td>
                                       <td className="border border-white/10 px-2 sm:px-4 py-2 text-[#9bd8c4] hidden md:table-cell break-words">
-                                        {formatArray(log.plannedWeights)}
+                                        {formatArray(plannedWeights)}
                                       </td>
                                       <td className="border border-white/10 px-2 sm:px-4 py-2 text-[#15e38a] font-medium hidden md:table-cell break-words">
-                                        {formatArray(log.attainedWeights)}
+                                        {formatArray(attainedWeights)}
                                       </td>
                                       <td className="border border-white/10 px-2 sm:px-4 py-2 text-[#9bd8c4] hidden lg:table-cell break-words">
-                                        {formatArray(log.plannedReps)}
+                                        {formatArray(plannedReps)}
                                       </td>
                                       <td className="border border-white/10 px-2 sm:px-4 py-2 text-[#15e38a] font-medium hidden lg:table-cell break-words">
-                                        {formatArray(log.attainedReps)}
+                                        {formatArray(attainedReps)}
                                       </td>
                                     </tr>
                                   );
