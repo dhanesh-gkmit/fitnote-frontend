@@ -1,4 +1,4 @@
-import API from "../api";
+import API, { setAccessToken, setUser } from "../api";
 
 export const login = async (username, password, role) => {
   const res = await API.post("/auth/login", { username, password, role });
@@ -6,10 +6,9 @@ export const login = async (username, password, role) => {
   const { message, accessToken, user } = res.data;
 
   if (accessToken) {
-    localStorage.setItem("token", accessToken);
-    localStorage.setItem("accessToken", accessToken);
+    setAccessToken(accessToken)
   }
-  if (user) localStorage.setItem("user", JSON.stringify(user));
+  if (user) setUser(user)
 
   return { message, accessToken, user };
 };
@@ -17,7 +16,9 @@ export const login = async (username, password, role) => {
 export const logout = async () => {
   try {
     await API.post("/auth/logout");
-  } catch (e) {}
+  } catch (e) {
+    console.error("Logout failed:", e);
+  }
 
   localStorage.removeItem("token");
   localStorage.removeItem("accessToken");

@@ -12,9 +12,17 @@ const refreshInstance = axios.create({
   withCredentials: true,
 });
 
-const getAccessToken = () => localStorage.getItem("token");
-const setAccessToken = (t) => localStorage.setItem("token", t);
-const clearAuth = () => {
+export const getAccessToken = () => localStorage.getItem("token");
+export const setAccessToken = (token) => {
+  localStorage.setItem("token", token);
+  localStorage.setItem("accessToken", token);
+};
+
+export const setUser = (user) => {
+  localStorage.setItem("user", JSON.stringify(user));
+};
+
+export const clearAuth = () => {
   localStorage.removeItem("token");
   localStorage.removeItem("user");
 };

@@ -23,9 +23,9 @@ const TainerLogin = () => {
     setErr(null);
     try {
       await login(username, password, "client");
-
       setToast({ message: "Login Successful!", type: "success" });
 
+      // time out here is for toast visibility before navigation
       setTimeout(() => navigate("/", { replace: true }), 800);
     } catch (error) {
       setToast({ message: "Invalid Credentials", type: "error" });

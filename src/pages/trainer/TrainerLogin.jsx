@@ -23,7 +23,8 @@ const TainerLogin = () => {
     try {
       const { message, user } = await login(username, password, "trainer");
       setToast({ message: message || "Login successful", type: "success" });
-
+      
+      // time out here is for toast visibility before navigation
       setTimeout(() => navigate("/trainer/clients", { replace: true }), 700);
     } catch (err) {
       const serverMsg =

@@ -2,19 +2,13 @@ import React from "react";
 
 const Forbidden = () => {
   return (
-    <div style={{
-      height: "100vh",
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "center",
-      flexDirection: "column"
-    }}>
-      <h1>403 — Forbidden</h1>
-      <p>You do not have permission to access this page.</p>
+    <div className="h-screen flex flex-col justify-center items-center text-center px-4">
+      <h1 className="text-4xl font-bold mb-2">403 — Forbidden</h1>
+      <p className="text-lg text-gray-500">
+        You do not have permission to access this page.
+      </p>
     </div>
   );
 };
 
 export default Forbidden;
-
-

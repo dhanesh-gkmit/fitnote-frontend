@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { login, logout, getMe } from "../services/authService";
+import { clearAuth, getAccessToken, setAccessToken } from "../api";
 
 const AuthContext = createContext(null);
 
@@ -16,7 +17,7 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     (async () => {
-      const existingToken = localStorage.getItem("token");
+      const existingToken = getAccessToken()
 
       if (!existingToken) {
         setInitializing(false);
@@ -26,10 +27,9 @@ export const AuthProvider = ({ children }) => {
       try {
         const me = await getMe();
         setUser(me);
-        localStorage.setItem("user", JSON.stringify(me));
+        setAccessToken(me)
       } catch (err) {
-        localStorage.removeItem("token");
-        localStorage.removeItem("user");
+        clearAuth()
         setUser(null);
       }
       setInitializing(false);
