@@ -89,12 +89,27 @@ export default function TrainerDashboard() {
   const [diets, setDiets] = useState([]);
   const [dietsLoading, setDietsLoading] = useState(true);
 
-  const [workoutEditModal, setWorkoutEditModal] = useState({ open: false, form: null, submitting: false, target: null });
-  const [dietEditModal, setDietEditModal] = useState({ open: false, form: null, submitting: false, target: null });
+  const [workoutEditModal, setWorkoutEditModal] = useState({
+    open: false,
+    form: null,
+    submitting: false,
+    target: null,
+  });
+  const [dietEditModal, setDietEditModal] = useState({
+    open: false,
+    form: null,
+    submitting: false,
+    target: null,
+  });
 
-  const [assignWorkoutModal, setAssignWorkoutModal] = useState(initialAssignWorkoutModal);
-  const [assignDietModal, setAssignDietModal] = useState(initialAssignDietModal);
-  const [assigningWorkoutClientId, setAssigningWorkoutClientId] = useState(null);
+  const [assignWorkoutModal, setAssignWorkoutModal] = useState(
+    initialAssignWorkoutModal
+  );
+  const [assignDietModal, setAssignDietModal] = useState(
+    initialAssignDietModal
+  );
+  const [assigningWorkoutClientId, setAssigningWorkoutClientId] =
+    useState(null);
   const [assigningDietClientId, setAssigningDietClientId] = useState(null);
 
   const { user, logout } = useAuth();
@@ -109,17 +124,27 @@ export default function TrainerDashboard() {
 
   useEffect(() => {
     if (!error) return;
-    const serverMsg = error?.response?.data?.message || error?.message || "Failed to load clients";
+    const serverMsg =
+      error?.response?.data?.message ||
+      error?.message ||
+      "Failed to load clients";
     pushToast("error", serverMsg);
   }, [error, pushToast]);
 
   const showAddClient = location.pathname.startsWith("/trainer/clients/add");
   const viewingWorkouts = location.pathname.startsWith("/trainer/workouts");
   const viewingDiets = location.pathname.startsWith("/trainer/templates");
-  const showCreateWorkout = location.pathname.startsWith("/trainer/create-workout");
+  const showCreateWorkout = location.pathname.startsWith(
+    "/trainer/create-workout"
+  );
   const showCreateDiet = location.pathname.startsWith("/trainer/create-diet");
 
-  const shouldHideMain = showAddClient || showCreateWorkout || showCreateDiet;
+  const shouldHideMain =
+    showAddClient ||
+    showCreateWorkout ||
+    showCreateDiet ||
+    assignWorkoutModal.open ||
+    assignDietModal.open;
 
   const loadWorkouts = useCallback(async () => {
     if (!trainerId) return;
@@ -128,7 +153,11 @@ export default function TrainerDashboard() {
       const res = await fetchWorkouts(trainerId);
       setWorkouts(Array.isArray(res?.workouts) ? res.workouts : []);
     } catch (err) {
-      const msg = err?.response?.data?.message || err?.response?.data?.msg || err?.message || "Failed to load workouts.";
+      const msg =
+        err?.response?.data?.message ||
+        err?.response?.data?.msg ||
+        err?.message ||
+        "Failed to load workouts.";
       pushToast("error", msg);
     } finally {
       setWorkoutsLoading(false);
@@ -142,7 +171,11 @@ export default function TrainerDashboard() {
       const res = await fetchDiets(trainerId);
       setDiets(Array.isArray(res?.diets) ? res.diets : []);
     } catch (err) {
-      const msg = err?.response?.data?.message || err?.response?.data?.msg || err?.message || "Failed to load diets.";
+      const msg =
+        err?.response?.data?.message ||
+        err?.response?.data?.msg ||
+        err?.message ||
+        "Failed to load diets.";
       pushToast("error", msg);
     } finally {
       setDietsLoading(false);
@@ -184,7 +217,11 @@ export default function TrainerDashboard() {
       pushToast("success", "Client created successfully.");
       closeAddClient();
     } catch (err) {
-      const msg = err?.response?.data?.message || err?.response?.data?.msg || err?.message || "Failed to create client.";
+      const msg =
+        err?.response?.data?.message ||
+        err?.response?.data?.msg ||
+        err?.message ||
+        "Failed to create client.";
       pushToast("error", msg);
     } finally {
       setCreatingClient(false);
@@ -193,7 +230,14 @@ export default function TrainerDashboard() {
 
   const closeAddClient = () => {
     navigate("/trainer/clients", { replace: true });
-    setClientForm({ username: "", password: "", fullName: "", age: "", weight: "", height: "" });
+    setClientForm({
+      username: "",
+      password: "",
+      fullName: "",
+      age: "",
+      weight: "",
+      height: "",
+    });
   };
 
   const handleWorkoutFormChange = (field, value) => {
@@ -202,16 +246,26 @@ export default function TrainerDashboard() {
 
   const handleExerciseNameChange = (index, value, setForm = setWorkoutForm) => {
     setForm((prev) => {
-      const exercises = prev.exercises.map((ex, idx) => (idx === index ? { ...ex, exercise_name: value } : ex));
+      const exercises = prev.exercises.map((ex, idx) =>
+        idx === index ? { ...ex, exercise_name: value } : ex
+      );
       return { ...prev, exercises };
     });
   };
 
-  const handleSetFieldChange = (exIndex, setIndex, field, value, setForm = setWorkoutForm) => {
+  const handleSetFieldChange = (
+    exIndex,
+    setIndex,
+    field,
+    value,
+    setForm = setWorkoutForm
+  ) => {
     setForm((prev) => {
       const exercises = prev.exercises.map((ex, idx) => {
         if (idx !== exIndex) return ex;
-        const sets = ex.sets.map((set, sIdx) => (sIdx === setIndex ? { ...set, [field]: value } : set));
+        const sets = ex.sets.map((set, sIdx) =>
+          sIdx === setIndex ? { ...set, [field]: value } : set
+        );
         return { ...ex, sets };
       });
       return { ...prev, exercises };
@@ -221,7 +275,10 @@ export default function TrainerDashboard() {
   const addExercise = (setForm = setWorkoutForm) => {
     setForm((prev) => ({
       ...prev,
-      exercises: [...prev.exercises, { exercise_name: "", sets: [{ weight: "", reps: "" }] }],
+      exercises: [
+        ...prev.exercises,
+        { exercise_name: "", sets: [{ weight: "", reps: "" }] },
+      ],
     }));
   };
 
@@ -235,7 +292,9 @@ export default function TrainerDashboard() {
   const addSet = (exIndex, setForm = setWorkoutForm) => {
     setForm((prev) => {
       const exercises = prev.exercises.map((ex, idx) =>
-        idx === exIndex ? { ...ex, sets: [...ex.sets, { weight: "", reps: "" }] } : ex
+        idx === exIndex
+          ? { ...ex, sets: [...ex.sets, { weight: "", reps: "" }] }
+          : ex
       );
       return { ...prev, exercises };
     });
@@ -269,12 +328,31 @@ export default function TrainerDashboard() {
 
     setCreatingWorkout(true);
     try {
-      await createWorkout(trainerId, buildWorkoutPayload(workoutForm));
+      const response = await createWorkout(
+        trainerId,
+        buildWorkoutPayload(workoutForm)
+      );
       await loadWorkouts();
       pushToast("success", "Workout created successfully.");
+
+      // Close create modal
       closeCreateWorkout();
+
+      // Open assignment modal with the newly created workout
+      if (response?.workoutId) {
+        const newWorkout = {
+          _id: response.workoutId,
+          name: workoutForm.name,
+          notes: workoutForm.notes,
+        };
+        await openAssignWorkoutModal(newWorkout);
+      }
     } catch (err) {
-      const msg = err?.response?.data?.message || err?.response?.data?.msg || err?.message || "Failed to create workout.";
+      const msg =
+        err?.response?.data?.message ||
+        err?.response?.data?.msg ||
+        err?.message ||
+        "Failed to create workout.";
       pushToast("error", msg);
     } finally {
       setCreatingWorkout(false);
@@ -296,7 +374,12 @@ export default function TrainerDashboard() {
   };
 
   const closeEditWorkoutModal = () => {
-    setWorkoutEditModal({ open: false, submitting: false, target: null, form: null });
+    setWorkoutEditModal({
+      open: false,
+      submitting: false,
+      target: null,
+      form: null,
+    });
   };
 
   const handleUpdateWorkout = async (e) => {
@@ -306,19 +389,29 @@ export default function TrainerDashboard() {
       pushToast("error", "Workout name is required.");
       return;
     }
-    if (workoutEditModal.form.exercises.some((ex) => !ex.exercise_name.trim())) {
+    if (
+      workoutEditModal.form.exercises.some((ex) => !ex.exercise_name.trim())
+    ) {
       pushToast("error", "Each exercise needs a name.");
       return;
     }
 
     setWorkoutEditModal((prev) => ({ ...prev, submitting: true }));
     try {
-      await updateWorkout(trainerId, workoutEditModal.target._id, buildWorkoutPayload(workoutEditModal.form));
+      await updateWorkout(
+        trainerId,
+        workoutEditModal.target._id,
+        buildWorkoutPayload(workoutEditModal.form)
+      );
       await loadWorkouts();
       pushToast("success", "Workout updated successfully.");
       closeEditWorkoutModal();
     } catch (err) {
-      const msg = err?.response?.data?.message || err?.response?.data?.msg || err?.message || "Failed to update workout.";
+      const msg =
+        err?.response?.data?.message ||
+        err?.response?.data?.msg ||
+        err?.message ||
+        "Failed to update workout.";
       pushToast("error", msg);
       setWorkoutEditModal((prev) => ({ ...prev, submitting: false }));
     }
@@ -330,7 +423,9 @@ export default function TrainerDashboard() {
 
   const handleMealFieldChange = (idx, field, value, setForm = setDietForm) => {
     setForm((prev) => {
-      const meals = prev.meals.map((meal, mealIdx) => (mealIdx === idx ? { ...meal, [field]: value } : meal));
+      const meals = prev.meals.map((meal, mealIdx) =>
+        mealIdx === idx ? { ...meal, [field]: value } : meal
+      );
       return { ...prev, meals };
     });
   };
@@ -338,7 +433,10 @@ export default function TrainerDashboard() {
   const addMeal = (setForm = setDietForm) => {
     setForm((prev) => ({
       ...prev,
-      meals: [...prev.meals, { mealName: "", quantity: "", timing: "", notes: "" }],
+      meals: [
+        ...prev.meals,
+        { mealName: "", quantity: "", timing: "", notes: "" },
+      ],
     }));
   };
 
@@ -366,33 +464,53 @@ export default function TrainerDashboard() {
 
     setCreatingDiet(true);
     try {
-      await createDiet(trainerId, buildDietPayload(dietForm));
+      const response = await createDiet(trainerId, buildDietPayload(dietForm));
       await loadDiets();
       pushToast("success", "Diet schedule created successfully.");
+
+      // Close create modal
       closeCreateDiet();
+
+      // Open assignment modal with the newly created diet
+      if (response?.dietId) {
+        const newDiet = {
+          _id: response.dietId,
+          name: dietForm.name,
+          goal: dietForm.goal,
+        };
+        await openAssignDietModal(newDiet);
+      }
     } catch (err) {
-      const msg = err?.response?.data?.message || err?.response?.data?.msg || err?.message || "Failed to create diet schedule.";
+      const msg =
+        err?.response?.data?.message ||
+        err?.response?.data?.msg ||
+        err?.message ||
+        "Failed to create diet schedule.";
       pushToast("error", msg);
     } finally {
       setCreatingDiet(false);
     }
   };
   const handleDeleteDiet = async (diet) => {
-    const confirmed = window.confirm(`Are you sure you want to delete diet "${diet.name}"?`);
+    const confirmed = window.confirm(
+      `Are you sure you want to delete diet "${diet.name}"?`
+    );
     if (!confirmed) return;
 
     try {
       await deleteDietSchedule(trainerId, diet._id);
-
-      // refresh UI
-      await loadDiets();  // <-- same function you use for fetching diets
-
+      pushToast("success", "Diet schedule deleted successfully.");
+      await loadDiets();
     } catch (err) {
-      console.error(err);
-      alert("Failed to delete the diet.");
+      const msg =
+        err?.response?.data?.message ||
+        err?.response?.data?.msg ||
+        err?.message ||
+        "Failed to delete diet schedule.";
+      pushToast("error", msg);
+      console.error("Delete diet error:", err);
     }
   };
-
 
   const closeCreateDiet = () => {
     navigate("/trainer/clients", { replace: true });
@@ -409,7 +527,12 @@ export default function TrainerDashboard() {
   };
 
   const closeEditDietModal = () => {
-    setDietEditModal({ open: false, submitting: false, target: null, form: null });
+    setDietEditModal({
+      open: false,
+      submitting: false,
+      target: null,
+      form: null,
+    });
   };
 
   const handleUpdateDiet = async (e) => {
@@ -426,12 +549,20 @@ export default function TrainerDashboard() {
 
     setDietEditModal((prev) => ({ ...prev, submitting: true }));
     try {
-      await updateDiet(trainerId, dietEditModal.target._id, buildDietPayload(dietEditModal.form));
+      await updateDiet(
+        trainerId,
+        dietEditModal.target._id,
+        buildDietPayload(dietEditModal.form)
+      );
       await loadDiets();
       pushToast("success", "Diet schedule updated successfully.");
       closeEditDietModal();
     } catch (err) {
-      const msg = err?.response?.data?.message || err?.response?.data?.msg || err?.message || "Failed to update diet.";
+      const msg =
+        err?.response?.data?.message ||
+        err?.response?.data?.msg ||
+        err?.message ||
+        "Failed to update diet.";
       pushToast("error", msg);
       setDietEditModal((prev) => ({ ...prev, submitting: false }));
     }
@@ -450,10 +581,19 @@ export default function TrainerDashboard() {
             selections[client._id] = client.availableDays[0];
           }
         });
-        setAssignWorkoutModal((prev) => ({ ...prev, loading: false, clients, selections }));
+        setAssignWorkoutModal((prev) => ({
+          ...prev,
+          loading: false,
+          clients,
+          selections,
+        }));
       } catch (err) {
         setAssignWorkoutModal((prev) => ({ ...prev, loading: false }));
-        const msg = err?.response?.data?.message || err?.response?.data?.msg || err?.message || "Failed to load assignment options.";
+        const msg =
+          err?.response?.data?.message ||
+          err?.response?.data?.msg ||
+          err?.message ||
+          "Failed to load assignment options.";
         pushToast("error", msg);
       }
     },
@@ -466,7 +606,12 @@ export default function TrainerDashboard() {
       return;
     }
     setAssigningWorkoutClientId(null);
-    setAssignWorkoutModal({ ...initialAssignWorkoutModal, open: true, workout, loading: true });
+    setAssignWorkoutModal({
+      ...initialAssignWorkoutModal,
+      open: true,
+      workout,
+      loading: true,
+    });
     await fetchWorkoutAssignOptionsHandler(workout._id);
   };
 
@@ -485,12 +630,22 @@ export default function TrainerDashboard() {
     }
     setAssigningWorkoutClientId(clientId);
     try {
-      await assignWorkoutToClient(trainerId, assignWorkoutModal.workout._id, clientId, day);
+      await assignWorkoutToClient(
+        trainerId,
+        assignWorkoutModal.workout._id,
+        clientId,
+        day
+      );
       pushToast("success", "Workout assigned successfully.");
-      await fetchWorkoutAssignOptionsHandler(assignWorkoutModal.workout._id);
       await loadWorkouts();
+      // Close the modal after successful assignment
+      closeAssignWorkoutModal();
     } catch (err) {
-      const msg = err?.response?.data?.message || err?.response?.data?.msg || err?.message || "Failed to assign workout.";
+      const msg =
+        err?.response?.data?.message ||
+        err?.response?.data?.msg ||
+        err?.message ||
+        "Failed to assign workout.";
       pushToast("error", msg);
     } finally {
       setAssigningWorkoutClientId(null);
@@ -515,7 +670,11 @@ export default function TrainerDashboard() {
         }));
       } catch (err) {
         setAssignDietModal((prev) => ({ ...prev, loading: false }));
-        const msg = err?.response?.data?.message || err?.response?.data?.msg || err?.message || "Failed to load clients.";
+        const msg =
+          err?.response?.data?.message ||
+          err?.response?.data?.msg ||
+          err?.message ||
+          "Failed to load clients.";
         pushToast("error", msg);
       }
     },
@@ -528,7 +687,12 @@ export default function TrainerDashboard() {
       return;
     }
     setAssigningDietClientId(null);
-    setAssignDietModal({ ...initialAssignDietModal, open: true, diet, loading: true });
+    setAssignDietModal({
+      ...initialAssignDietModal,
+      open: true,
+      diet,
+      loading: true,
+    });
     await fetchDietAssignOptionsHandler(diet._id);
   };
 
@@ -538,10 +702,15 @@ export default function TrainerDashboard() {
     try {
       await assignDietToClient(trainerId, assignDietModal.diet._id, clientId);
       pushToast("success", "Diet assigned successfully.");
-      await fetchDietAssignOptionsHandler(assignDietModal.diet._id);
       await loadDiets();
+      // Close the modal after successful assignment
+      closeAssignDietModal();
     } catch (err) {
-      const msg = err?.response?.data?.message || err?.response?.data?.msg || err?.message || "Failed to assign diet.";
+      const msg =
+        err?.response?.data?.message ||
+        err?.response?.data?.msg ||
+        err?.message ||
+        "Failed to assign diet.";
       pushToast("error", msg);
     } finally {
       setAssigningDietClientId(null);
@@ -560,24 +729,40 @@ export default function TrainerDashboard() {
       await deleteWorkout(trainerId, workoutId);
       pushToast("success", "Workout deleted successfully.");
       await loadWorkouts();
-      if (assignWorkoutModal.open && assignWorkoutModal.workout?._id === workoutId) {
+      if (
+        assignWorkoutModal.open &&
+        assignWorkoutModal.workout?._id === workoutId
+      ) {
         closeAssignWorkoutModal();
       }
     } catch (err) {
-      const msg = err?.response?.data?.message || err?.response?.data?.msg || err?.message || "Failed to delete workout.";
+      const msg =
+        err?.response?.data?.message ||
+        err?.response?.data?.msg ||
+        err?.message ||
+        "Failed to delete workout.";
       pushToast("error", msg);
     }
   };
 
   const handleDeleteClient = async (clientId, clientName) => {
     if (!trainerId || !clientId) return;
-    if (!confirm(`Are you sure you want to remove client "${clientName}"? This action cannot be undone.`)) return;
+    if (
+      !confirm(
+        `Are you sure you want to remove client "${clientName}"? This action cannot be undone.`
+      )
+    )
+      return;
     try {
       await deleteClient(trainerId, clientId);
       pushToast("success", "Client removed successfully.");
       await refresh();
     } catch (err) {
-      const msg = err?.response?.data?.message || err?.response?.data?.msg || err?.message || "Failed to remove client.";
+      const msg =
+        err?.response?.data?.message ||
+        err?.response?.data?.msg ||
+        err?.message ||
+        "Failed to remove client.";
       pushToast("error", msg);
     }
   };
@@ -591,34 +776,39 @@ export default function TrainerDashboard() {
     }
   }
 
-  const mainSection = viewingWorkouts
-    ? (
-      <WorkoutsSection
-        headingLabel={headingLabel}
-        workouts={workouts}
-        workoutsLoading={workoutsLoading}
-        onAssign={openAssignWorkoutModal}
-        onDelete={handleDeleteWorkout}
-        onEdit={openEditWorkoutModal}
-      />
-    )
-    : viewingDiets
-      ? (
-        <DietsSection
-          headingLabel={headingLabel}
-          diets={diets}
-          dietsLoading={dietsLoading}
-          onAssign={openAssignDietModal}
-          onEdit={openEditDietModal}
-        />
-      )
-      : (
-        <ClientsSection headingLabel={headingLabel} clients={clients} loading={clientsLoading} onDelete={handleDeleteClient} />
-      );
+  const mainSection = viewingWorkouts ? (
+    <WorkoutsSection
+      headingLabel={headingLabel}
+      workouts={workouts}
+      workoutsLoading={workoutsLoading}
+      onAssign={openAssignWorkoutModal}
+      onDelete={handleDeleteWorkout}
+      onEdit={openEditWorkoutModal}
+    />
+  ) : viewingDiets ? (
+    <DietsSection
+      headingLabel={headingLabel}
+      diets={diets}
+      dietsLoading={dietsLoading}
+      onAssign={openAssignDietModal}
+      onEdit={openEditDietModal}
+      onDelete={handleDeleteDiet}
+    />
+  ) : (
+    <ClientsSection
+      headingLabel={headingLabel}
+      clients={clients}
+      loading={clientsLoading}
+      onDelete={handleDeleteClient}
+    />
+  );
 
   return (
     <div className="min-h-screen flex bg-transparent">
-      <Sidebar open={isMobileSidebarOpen} onClose={() => setIsMobileSidebarOpen(false)} />
+      <Sidebar
+        open={isMobileSidebarOpen}
+        onClose={() => setIsMobileSidebarOpen(false)}
+      />
 
       <div className="flex-1 flex flex-col min-h-screen">
         <div className="flex-1 overflow-y-auto">
@@ -653,12 +843,18 @@ export default function TrainerDashboard() {
         creating={creatingWorkout}
         onClose={closeCreateWorkout}
         onFormChange={handleWorkoutFormChange}
-        onExerciseNameChange={(idx, value) => handleExerciseNameChange(idx, value, setWorkoutForm)}
-        onSetFieldChange={(exIdx, setIdx, field, value) => handleSetFieldChange(exIdx, setIdx, field, value, setWorkoutForm)}
+        onExerciseNameChange={(idx, value) =>
+          handleExerciseNameChange(idx, value, setWorkoutForm)
+        }
+        onSetFieldChange={(exIdx, setIdx, field, value) =>
+          handleSetFieldChange(exIdx, setIdx, field, value, setWorkoutForm)
+        }
         onAddExercise={() => addExercise(setWorkoutForm)}
         onRemoveExercise={(idx) => removeExercise(idx, setWorkoutForm)}
         onAddSet={(idx) => addSet(idx, setWorkoutForm)}
-        onRemoveSet={(exIdx, setIdx) => removeSet(exIdx, setIdx, setWorkoutForm)}
+        onRemoveSet={(exIdx, setIdx) =>
+          removeSet(exIdx, setIdx, setWorkoutForm)
+        }
         onSubmit={handleCreateWorkout}
       />
 
@@ -668,14 +864,19 @@ export default function TrainerDashboard() {
         creating={workoutEditModal.submitting}
         onClose={closeEditWorkoutModal}
         onFormChange={(field, value) =>
-          setWorkoutEditModal((prev) => ({ ...prev, form: { ...prev.form, [field]: value } }))
+          setWorkoutEditModal((prev) => ({
+            ...prev,
+            form: { ...prev.form, [field]: value },
+          }))
         }
         onExerciseNameChange={(idx, value) =>
           setWorkoutEditModal((prev) => ({
             ...prev,
             form: {
               ...prev.form,
-              exercises: prev.form.exercises.map((ex, exIdx) => (exIdx === idx ? { ...ex, exercise_name: value } : ex)),
+              exercises: prev.form.exercises.map((ex, exIdx) =>
+                exIdx === idx ? { ...ex, exercise_name: value } : ex
+              ),
             },
           }))
         }
@@ -686,7 +887,9 @@ export default function TrainerDashboard() {
               ...prev.form,
               exercises: prev.form.exercises.map((ex, idx) => {
                 if (idx !== exIdx) return ex;
-                const sets = ex.sets.map((set, sIdx) => (sIdx === setIdx ? { ...set, [field]: value } : set));
+                const sets = ex.sets.map((set, sIdx) =>
+                  sIdx === setIdx ? { ...set, [field]: value } : set
+                );
                 return { ...ex, sets };
               }),
             },
@@ -697,7 +900,10 @@ export default function TrainerDashboard() {
             ...prev,
             form: {
               ...prev.form,
-              exercises: [...prev.form.exercises, { exercise_name: "", sets: [{ weight: "", reps: "" }] }],
+              exercises: [
+                ...prev.form.exercises,
+                { exercise_name: "", sets: [{ weight: "", reps: "" }] },
+              ],
             },
           }))
         }
@@ -706,7 +912,9 @@ export default function TrainerDashboard() {
             ...prev,
             form: {
               ...prev.form,
-              exercises: prev.form.exercises.filter((_, exIdx) => exIdx !== idx) || prev.form.exercises,
+              exercises:
+                prev.form.exercises.filter((_, exIdx) => exIdx !== idx) ||
+                prev.form.exercises,
             },
           }))
         }
@@ -716,7 +924,9 @@ export default function TrainerDashboard() {
             form: {
               ...prev.form,
               exercises: prev.form.exercises.map((ex, idx) =>
-                idx === exIdx ? { ...ex, sets: [...ex.sets, { weight: "", reps: "" }] } : ex
+                idx === exIdx
+                  ? { ...ex, sets: [...ex.sets, { weight: "", reps: "" }] }
+                  : ex
               ),
             },
           }))
@@ -745,7 +955,9 @@ export default function TrainerDashboard() {
         creating={creatingDiet}
         onClose={closeCreateDiet}
         onFormChange={handleDietFormChange}
-        onMealChange={(idx, field, value) => handleMealFieldChange(idx, field, value, setDietForm)}
+        onMealChange={(idx, field, value) =>
+          handleMealFieldChange(idx, field, value, setDietForm)
+        }
         onAddMeal={() => addMeal(setDietForm)}
         onRemoveMeal={(idx) => removeMeal(idx, setDietForm)}
         onSubmit={handleCreateDiet}
@@ -757,14 +969,19 @@ export default function TrainerDashboard() {
         creating={dietEditModal.submitting}
         onClose={closeEditDietModal}
         onFormChange={(field, value) =>
-          setDietEditModal((prev) => ({ ...prev, form: { ...prev.form, [field]: value } }))
+          setDietEditModal((prev) => ({
+            ...prev,
+            form: { ...prev.form, [field]: value },
+          }))
         }
         onMealChange={(idx, field, value) =>
           setDietEditModal((prev) => ({
             ...prev,
             form: {
               ...prev.form,
-              meals: prev.form.meals.map((meal, mealIdx) => (mealIdx === idx ? { ...meal, [field]: value } : meal)),
+              meals: prev.form.meals.map((meal, mealIdx) =>
+                mealIdx === idx ? { ...meal, [field]: value } : meal
+              ),
             },
           }))
         }
@@ -773,7 +990,10 @@ export default function TrainerDashboard() {
             ...prev,
             form: {
               ...prev.form,
-              meals: [...prev.form.meals, { mealName: "", quantity: "", timing: "", notes: "" }],
+              meals: [
+                ...prev.form.meals,
+                { mealName: "", quantity: "", timing: "", notes: "" },
+              ],
             },
           }))
         }
@@ -782,7 +1002,9 @@ export default function TrainerDashboard() {
             ...prev,
             form: {
               ...prev.form,
-              meals: prev.form.meals.filter((_, mealIdx) => mealIdx !== idx) || prev.form.meals,
+              meals:
+                prev.form.meals.filter((_, mealIdx) => mealIdx !== idx) ||
+                prev.form.meals,
             },
           }))
         }
@@ -813,7 +1035,9 @@ export default function TrainerDashboard() {
             id={toast.id}
             type={toast.type}
             message={toast.message}
-            onClose={() => setToasts((prev) => prev.filter((t) => t.id !== toast.id))}
+            onClose={() =>
+              setToasts((prev) => prev.filter((t) => t.id !== toast.id))
+            }
           />
         ))}
       </div>
@@ -855,7 +1079,9 @@ function buildWorkoutPayload(form) {
     exercises: form.exercises.map((ex) => ({
       exercise_name: ex.exercise_name,
       planned_sets: ex.sets.length,
-      planned_weights: ex.sets.map((set) => (set.weight ? Number(set.weight) : 0)),
+      planned_weights: ex.sets.map((set) =>
+        set.weight ? Number(set.weight) : 0
+      ),
       planned_reps: ex.sets.map((set) => (set.reps ? Number(set.reps) : 0)),
     })),
   };
@@ -866,9 +1092,8 @@ function convertWorkoutToForm(workout) {
   return {
     name: workout.name || "",
     notes: workout.notes || "",
-    exercises:
-      workout.exercises?.length
-        ? workout.exercises.map((ex) => {
+    exercises: workout.exercises?.length
+      ? workout.exercises.map((ex) => {
           const maxPairs = Math.max(
             ex.planned_sets ?? 0,
             ex.planned_weights?.length || 0,
@@ -877,16 +1102,16 @@ function convertWorkoutToForm(workout) {
           const sets =
             maxPairs > 0
               ? Array.from({ length: maxPairs }, (_, idx) => ({
-                weight: ex.planned_weights?.[idx] ?? "",
-                reps: ex.planned_reps?.[idx] ?? "",
-              }))
+                  weight: ex.planned_weights?.[idx] ?? "",
+                  reps: ex.planned_reps?.[idx] ?? "",
+                }))
               : [{ weight: "", reps: "" }];
           return {
             exercise_name: ex.exercise_name || "",
             sets,
           };
         })
-        : initialWorkoutForm.exercises,
+      : initialWorkoutForm.exercises,
   };
 }
 
