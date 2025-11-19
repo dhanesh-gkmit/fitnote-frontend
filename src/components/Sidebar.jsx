@@ -31,7 +31,6 @@ export default function Sidebar({ open = true, onClose = () => {} }) {
               current === to ||
               (to !== "/" && current.startsWith(to + "/")) ||
               current.startsWith(to);
-
             const highlighted = selectedItem === to;
 
             return (
@@ -64,7 +63,6 @@ export default function Sidebar({ open = true, onClose = () => {} }) {
 
   return (
     <>
-      {/* Desktop Sidebar */}
       <aside className="hidden lg:block relative z-20" style={{ width: 256 }}>
         <div
           className="absolute inset-y-0 left-0 w-64"
@@ -73,8 +71,6 @@ export default function Sidebar({ open = true, onClose = () => {} }) {
         />
         <div className="relative z-10">{panel}</div>
       </aside>
-
-      {/* Mobile Sidebar */}
       <div
         className={`lg:hidden fixed inset-0 z-30 transition-opacity ${
           open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
