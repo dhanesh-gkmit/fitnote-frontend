@@ -9,6 +9,9 @@ import TrainerLogin from "../pages/trainer/TrainerLogin.jsx";
 
 // TRAINER
 import TrainerDashboard from "../pages/trainer/TrainerDashboard";
+import ClientWorkoutsPage from "../pages/trainer/ClientWorkoutsPage";
+import ClientDietPage from "../pages/trainer/ClientDietPage";
+import ClientHistoryPage from "../pages/trainer/ClientHistoryPage";
 
 // CLIENT
 import ClientDashboard from "../pages/client/ClientDashboard";
@@ -35,7 +38,7 @@ function AppRoutes() {
         path="/"
         element={
           user.role === "trainer"
-            ? <Navigate to="/trainer/dashboard" replace />
+            ? <Navigate to="/trainer/clients" replace />
             : <Navigate to="/client/dashboard" replace />
         }
       />
@@ -43,11 +46,46 @@ function AppRoutes() {
       {/* TRAINER ROUTES */}
       {user.role === "trainer" && (
         <>
+          {[
+            "/trainer/dashboard",
+            "/trainer/clients",
+            "/trainer/clients/add",
+            "/trainer/create-workout",
+            "/trainer/create-diet",
+            "/trainer/workouts",
+            "/trainer/templates",
+          ].map((path) => (
+            <Route
+              key={path}
+              path={path}
+              element={
+                <ProtectedRoute requireRole="trainer">
+                  <TrainerDashboard />
+                </ProtectedRoute>
+              }
+            />
+          ))}
           <Route
-            path="/trainer/dashboard"
+            path="/trainer/clients/:clientId/workouts"
             element={
               <ProtectedRoute requireRole="trainer">
-                <TrainerDashboard />
+                <ClientWorkoutsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/trainer/clients/:clientId/diet"
+            element={
+              <ProtectedRoute requireRole="trainer">
+                <ClientDietPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/trainer/clients/:clientId/history"
+            element={
+              <ProtectedRoute requireRole="trainer">
+                <ClientHistoryPage />
               </ProtectedRoute>
             }
           />
