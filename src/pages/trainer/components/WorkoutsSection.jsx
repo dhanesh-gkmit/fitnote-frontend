@@ -17,7 +17,7 @@ export default function WorkoutsSection({
         <div className="text-sm text-[#9bd8c4]">Total: {workouts.length}</div>
       </div>
 
-      <div className="mt-6 space-y-5">
+      <div className="mt-6 space-y-5 max-h-[75vh] overflow-y-auto">
         {workoutsLoading ? (
           <div className="p-6 text-center text-[#9bd8c4]">Loading workouts…</div>
         ) : workouts.length === 0 ? (
