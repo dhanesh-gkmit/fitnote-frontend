@@ -2,10 +2,8 @@ import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 
-// Background image import
 import bg from "../../assets/backgroundImage.png";
 
-// Toast component
 import Toast from "../../components/Toast";
 
 const TainerLogin = () => {
@@ -23,13 +21,18 @@ const TainerLogin = () => {
     setErr(null);
 
     try {
-      await login(username, password, "trainer");
+      const { message, user } = await login(username, password, "trainer");
+      setToast({ message: message || "Login successful", type: "success" });
 
-      setToast({ message: "Login Successful!", type: "success" });
+      setTimeout(() => navigate("/trainer/clients", { replace: true }), 700);
+    } catch (err) {
+      const serverMsg =
+        err?.response?.data?.msg ||
+        err?.response?.data?.message ||
+        err?.message ||
+        "Login failed";
 
-      setTimeout(() => navigate("/", { replace: true }), 800);
-    } catch (error) {
-      setToast({ message: "Invalid Credentials", type: "error" });
+      setToast({ message: serverMsg, type: "error" });
     }
   };
 
@@ -75,7 +78,7 @@ const TainerLogin = () => {
                 <label className="block mb-4">
                   <input
                     className="mt-2 block w-full px-4 py-3 rounded-md bg-gray-800 border border-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 placeholder:text-gray-500 text-white"
-                    placeholder="Email Address"
+                    placeholder="Trainer Username"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                   />
