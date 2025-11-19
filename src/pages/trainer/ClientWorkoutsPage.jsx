@@ -95,7 +95,7 @@ export default function ClientWorkoutsPage() {
                 onSignOut={handleSignOut}
               />
             </div>
-            <main className="p-6 md:p-8 pt-20 relative z-10">
+            <main className="p-4 sm:p-6 md:p-8 pt-16 sm:pt-20 relative z-10">
               <div className="max-w-6xl mx-auto">
                 <div className="text-center text-[#9bd8c4]">Loading client data…</div>
               </div>
@@ -121,24 +121,24 @@ export default function ClientWorkoutsPage() {
             />
           </div>
 
-          <main className="p-6 md:p-8 pt-20 relative z-10">
+          <main className="p-4 sm:p-6 md:p-8 pt-16 sm:pt-20 relative z-10">
             <div className="max-w-6xl mx-auto">
-              <div className="flex items-center gap-4 mb-6">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 mb-6">
                 <button
                   onClick={() => navigate("/trainer/clients")}
-                  className="px-4 py-2 rounded-lg border border-[#15e38a] text-[#15e38a] hover:bg-[#15e38a]/10 text-sm font-medium"
+                  className="px-3 sm:px-4 py-2 rounded-lg border border-[#15e38a] text-[#15e38a] hover:bg-[#15e38a]/10 text-xs sm:text-sm font-medium whitespace-nowrap"
                 >
                   ← Back
                 </button>
-                <h1 className="text-3xl font-semibold text-[#d7f7ec]">Client Workouts</h1>
+                <h1 className="text-2xl sm:text-3xl font-semibold text-[#d7f7ec]">Client Workouts</h1>
               </div>
 
               <ClientInfoCard client={client} />
 
-              <div className="space-y-6 max-h-[75vh] overflow-y-auto">
+              <div className="space-y-4 sm:space-y-6 max-h-[75vh] overflow-y-auto">
                 {workoutsByDay.map(({ day, workouts }) => (
-                  <div key={day} className="rounded-2xl border border-white/10 bg-black/45 backdrop-blur-lg p-6">
-                    <h2 className="text-xl font-semibold text-[#d7f7ec] mb-4">{day}</h2>
+                  <div key={day} className="rounded-2xl border border-white/10 bg-black/45 backdrop-blur-lg p-4 sm:p-6">
+                    <h2 className="text-lg sm:text-xl font-semibold text-[#d7f7ec] mb-3 sm:mb-4">{day}</h2>
                     {workouts.length === 0 ? (
                       <p className="text-[#9bd8c4] text-sm">No workout scheduled for this day.</p>
                     ) : (
@@ -150,33 +150,33 @@ export default function ClientWorkoutsPage() {
                           return (
                             <div
                               key={key}
-                              className="rounded-xl border border-[#0f544f] bg-[#052a28]/60 p-4 space-y-3"
+                              className="rounded-xl border border-[#0f544f] bg-[#052a28]/60 p-3 sm:p-4 space-y-3"
                             >
-                              <div className="flex items-start justify-between">
-                                <div className="flex-1">
-                                  <h3 className="text-lg font-semibold text-[#d7f7ec]">{workout.name}</h3>
+                              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                                <div className="flex-1 min-w-0">
+                                  <h3 className="text-base sm:text-lg font-semibold text-[#d7f7ec] break-words">{workout.name}</h3>
                                   {workout.notes && (
-                                    <p className="text-sm text-[#9bd8c4] mt-1">{workout.notes}</p>
+                                    <p className="text-sm text-[#9bd8c4] mt-1 break-words">{workout.notes}</p>
                                   )}
                                 </div>
                                 <button
                                   type="button"
                                   onClick={() => handleRemoveWorkout(assignment)}
                                   disabled={removing === key}
-                                  className="px-4 py-2 rounded-lg border border-[#f87171] text-[#f87171] hover:bg-[#f87171]/10 text-sm font-medium disabled:opacity-50"
+                                  className="w-full sm:w-auto px-3 sm:px-4 py-2 rounded-lg border border-[#f87171] text-[#f87171] hover:bg-[#f87171]/10 text-xs sm:text-sm font-medium disabled:opacity-50 whitespace-nowrap"
                                 >
                                   {removing === key ? "Removing…" : "Remove"}
                                 </button>
                               </div>
 
                               {Array.isArray(workout.exercises) && workout.exercises.length > 0 && (
-                                <div className="overflow-x-auto">
-                                  <table className="min-w-full text-sm text-[#d7f7ec] border-t border-white/5">
+                                <div className="overflow-x-auto -mx-3 sm:mx-0">
+                                  <table className="min-w-full text-xs sm:text-sm text-[#d7f7ec] border-t border-white/5">
                                     <thead>
                                       <tr className="text-[#15e38a]">
-                                        <th className="px-4 py-3 text-left font-semibold">Exercise</th>
-                                        <th className="px-4 py-3 text-left font-semibold">Sets</th>
-                                        <th className="px-4 py-3 text-left font-semibold">Weight × Reps</th>
+                                        <th className="px-2 sm:px-4 py-2 sm:py-3 text-left font-semibold">Exercise</th>
+                                        <th className="px-2 sm:px-4 py-2 sm:py-3 text-left font-semibold">Sets</th>
+                                        <th className="px-2 sm:px-4 py-2 sm:py-3 text-left font-semibold">Weight × Reps</th>
                                       </tr>
                                     </thead>
                                     <tbody>
@@ -198,9 +198,9 @@ export default function ClientWorkoutsPage() {
 
                                         return (
                                           <tr key={exercise._id || `${workout._id}-${exercise.exercise_name}`}>
-                                            <td className="px-4 py-3 align-top">{exercise.exercise_name}</td>
-                                            <td className="px-4 py-3 align-top">{displayedSets ?? "—"}</td>
-                                            <td className="px-4 py-3 align-top">
+                                            <td className="px-2 sm:px-4 py-2 sm:py-3 align-top break-words">{exercise.exercise_name}</td>
+                                            <td className="px-2 sm:px-4 py-2 sm:py-3 align-top">{displayedSets ?? "—"}</td>
+                                            <td className="px-2 sm:px-4 py-2 sm:py-3 align-top">
                                               {pairs.length ? (
                                                 <div className="space-y-1">
                                                   {pairs.map((pair, idx) => (

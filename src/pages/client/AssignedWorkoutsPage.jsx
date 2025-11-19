@@ -108,16 +108,16 @@ export default function AssignedWorkoutsPage() {
             />
           </div>
 
-          <main className="p-6 md:p-8 pt-20 pb-40 relative z-10">
+          <main className="p-4 sm:p-6 md:p-8 pt-16 sm:pt-20 pb-20 sm:pb-40 relative z-10">
             <div className="max-w-7xl mx-auto">
-              <h1 className="text-3xl font-bold text-[#d7f7ec] mb-8">
+              <h1 className="text-2xl sm:text-3xl font-bold text-[#d7f7ec] mb-6 sm:mb-8">
                 Assigned Workouts
               </h1>
 
               {loading ? (
                 <div className="text-white/70">Loading...</div>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                   {DAYS_OF_WEEK.map((day) => {
                     const dayWorkouts = workoutsByDay[day] || [];
                     if (dayWorkouts.length === 0) return null;
@@ -125,23 +125,23 @@ export default function AssignedWorkoutsPage() {
                     return (
                       <div
                         key={day}
-                        className="bg-black/30 border border-white/10 rounded-2xl p-6 hover:border-[#15e38a]/50 transition-colors"
+                        className="bg-black/30 border border-white/10 rounded-2xl p-4 sm:p-6 hover:border-[#15e38a]/50 transition-colors"
                       >
-                        <h2 className="text-xl font-semibold text-[#d7f7ec] mb-4">
+                        <h2 className="text-lg sm:text-xl font-semibold text-[#d7f7ec] mb-3 sm:mb-4">
                           {day}
                         </h2>
                         <div className="space-y-3">
                           {dayWorkouts.map((workout) => (
                             <div
                               key={workout._id}
-                              className="bg-white/5 rounded-lg p-4 border border-white/10"
+                              className="bg-white/5 rounded-lg p-3 sm:p-4 border border-white/10"
                             >
-                              <div className="font-medium text-[#d7f7ec] mb-2">
+                              <div className="font-medium text-sm sm:text-base text-[#d7f7ec] mb-2 break-words">
                                 {workout.workout?.name || "Workout"}
                               </div>
                               <button
                                 onClick={() => handleViewWorkout(workout)}
-                                className="w-full px-4 py-2 rounded-lg bg-[#15e38a] text-black font-semibold hover:bg-[#12c977] transition-colors"
+                                className="w-full px-3 sm:px-4 py-2 rounded-lg bg-[#15e38a] text-black text-sm sm:text-base font-semibold hover:bg-[#12c977] transition-colors"
                               >
                                 View
                               </button>

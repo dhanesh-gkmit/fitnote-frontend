@@ -1,16 +1,27 @@
 import React from "react";
 
-export default function AddClientModal({ open, formData, creating, onClose, onChange, onSubmit }) {
+export default function AddClientModal({
+  open,
+  formData,
+  creating,
+  onClose,
+  onChange,
+  onSubmit,
+}) {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center px-4">
+    <div className="fixed inset-0 z-40 flex items-center justify-center px-4 py-4">
       <div className="absolute inset-0 bg-black/70" onClick={onClose} />
-      <div className="relative z-50 w-full max-w-lg rounded-2xl border border-white/10 bg-[#020c0b]/95 p-8 shadow-2xl">
-        <h2 className="text-2xl font-semibold text-[#d7f7ec] mb-4">Add Client</h2>
+      <div className="relative z-50 w-full max-w-lg rounded-2xl border border-white/10 bg-[#020c0b]/95 p-4 sm:p-6 md:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+        <h2 className="text-xl sm:text-2xl font-semibold text-[#d7f7ec] mb-4">
+          Add Client
+        </h2>
         <form className="space-y-4" onSubmit={onSubmit}>
           <div>
-            <label className="block text-sm text-[#9bd8c4] mb-1">Username *</label>
+            <label className="block text-sm text-[#9bd8c4] mb-1">
+              Username *
+            </label>
             <input
               className="w-full rounded-lg bg-[#052a28] border border-[#0f544f] px-4 py-2 text-[#d7f7ec] focus:outline-none focus:ring-2 focus:ring-[#15e38a]"
               value={formData.username}
@@ -19,7 +30,9 @@ export default function AddClientModal({ open, formData, creating, onClose, onCh
             />
           </div>
           <div>
-            <label className="block text-sm text-[#9bd8c4] mb-1">Password *</label>
+            <label className="block text-sm text-[#9bd8c4] mb-1">
+              Password *
+            </label>
             <input
               type="password"
               className="w-full rounded-lg bg-[#052a28] border border-[#0f544f] px-4 py-2 text-[#d7f7ec] focus:outline-none focus:ring-2 focus:ring-[#15e38a]"
@@ -29,7 +42,9 @@ export default function AddClientModal({ open, formData, creating, onClose, onCh
             />
           </div>
           <div>
-            <label className="block text-sm text-[#9bd8c4] mb-1">Full Name</label>
+            <label className="block text-sm text-[#9bd8c4] mb-1">
+              Full Name
+            </label>
             <input
               className="w-full rounded-lg bg-[#052a28] border border-[#0f544f] px-4 py-2 text-[#d7f7ec] focus:outline-none focus:ring-2 focus:ring-[#15e38a]"
               value={formData.fullName}
@@ -50,7 +65,9 @@ export default function AddClientModal({ open, formData, creating, onClose, onCh
               />
             </div>
             <div>
-              <label className="block text-sm text-[#9bd8c4] mb-1">Weight (kg)</label>
+              <label className="block text-sm text-[#9bd8c4] mb-1">
+                Weight (kg)
+              </label>
               <input
                 type="number"
                 min="0"
@@ -61,7 +78,9 @@ export default function AddClientModal({ open, formData, creating, onClose, onCh
               />
             </div>
             <div>
-              <label className="block text-sm text-[#9bd8c4] mb-1">Height (cm)</label>
+              <label className="block text-sm text-[#9bd8c4] mb-1">
+                Height (cm)
+              </label>
               <input
                 type="number"
                 min="0"
@@ -94,4 +113,3 @@ export default function AddClientModal({ open, formData, creating, onClose, onCh
     </div>
   );
 }
-

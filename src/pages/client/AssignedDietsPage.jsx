@@ -71,9 +71,9 @@ export default function AssignedDietsPage() {
             />
           </div>
 
-          <main className="p-6 md:p-8 pt-20 pb-40 relative z-10">
+          <main className="p-4 sm:p-6 md:p-8 pt-16 sm:pt-20 pb-20 sm:pb-40 relative z-10">
             <div className="max-w-7xl mx-auto">
-              <h1 className="text-3xl font-bold text-[#d7f7ec] mb-8">
+              <h1 className="text-2xl sm:text-3xl font-bold text-[#d7f7ec] mb-6 sm:mb-8">
                 Assigned Diet Schedule
               </h1>
 
@@ -84,38 +84,38 @@ export default function AssignedDietsPage() {
                   No assigned diet schedule found.
                 </div>
               ) : (
-                <div className="space-y-6">
+                <div className="space-y-4 sm:space-y-6">
                   {assignedDiets.map((diet) => (
                     <div
                       key={diet._id}
-                      className="bg-black/30 border border-white/10 rounded-2xl p-6"
+                      className="bg-black/30 border border-white/10 rounded-2xl p-4 sm:p-6"
                     >
-                      <div className="mb-6">
-                        <h2 className="text-2xl font-semibold text-[#d7f7ec] mb-2">
+                      <div className="mb-4 sm:mb-6">
+                        <h2 className="text-xl sm:text-2xl font-semibold text-[#d7f7ec] mb-2 break-words">
                           {diet.name}
                         </h2>
                         {diet.goal && (
-                          <p className="text-[#9bd8c4] text-sm">
+                          <p className="text-[#9bd8c4] text-sm break-words">
                             Goal: {diet.goal}
                           </p>
                         )}
                       </div>
 
                       {diet.items && diet.items.length > 0 ? (
-                        <div className="overflow-x-auto">
-                          <table className="w-full border-collapse">
+                        <div className="overflow-x-auto -mx-4 sm:mx-0">
+                          <table className="w-full border-collapse text-xs sm:text-sm">
                             <thead>
                               <tr className="bg-white/5">
-                                <th className="border border-white/10 px-4 py-3 text-left text-[#d7f7ec] font-semibold">
+                                <th className="border border-white/10 px-2 sm:px-4 py-2 sm:py-3 text-left text-[#d7f7ec] font-semibold">
                                   Meal Name
                                 </th>
-                                <th className="border border-white/10 px-4 py-3 text-left text-[#d7f7ec] font-semibold">
+                                <th className="border border-white/10 px-2 sm:px-4 py-2 sm:py-3 text-left text-[#d7f7ec] font-semibold">
                                   Quantity
                                 </th>
-                                <th className="border border-white/10 px-4 py-3 text-left text-[#d7f7ec] font-semibold">
+                                <th className="border border-white/10 px-2 sm:px-4 py-2 sm:py-3 text-left text-[#d7f7ec] font-semibold">
                                   Timing
                                 </th>
-                                <th className="border border-white/10 px-4 py-3 text-left text-[#d7f7ec] font-semibold">
+                                <th className="border border-white/10 px-2 sm:px-4 py-2 sm:py-3 text-left text-[#d7f7ec] font-semibold hidden sm:table-cell">
                                   Notes
                                 </th>
                               </tr>
@@ -123,16 +123,16 @@ export default function AssignedDietsPage() {
                             <tbody>
                               {diet.items.map((item, idx) => (
                                 <tr key={idx} className="hover:bg-white/5">
-                                  <td className="border border-white/10 px-4 py-3 text-[#d7f7ec]">
+                                  <td className="border border-white/10 px-2 sm:px-4 py-2 sm:py-3 text-[#d7f7ec] break-words">
                                     {item.mealName || item.meal_name || "-"}
                                   </td>
-                                  <td className="border border-white/10 px-4 py-3 text-[#9bd8c4]">
+                                  <td className="border border-white/10 px-2 sm:px-4 py-2 sm:py-3 text-[#9bd8c4] break-words">
                                     {item.quantity || "-"}
                                   </td>
-                                  <td className="border border-white/10 px-4 py-3 text-[#9bd8c4]">
+                                  <td className="border border-white/10 px-2 sm:px-4 py-2 sm:py-3 text-[#9bd8c4] break-words">
                                     {item.timing || "-"}
                                   </td>
-                                  <td className="border border-white/10 px-4 py-3 text-[#9bd8c4] text-sm">
+                                  <td className="border border-white/10 px-2 sm:px-4 py-2 sm:py-3 text-[#9bd8c4] text-sm hidden sm:table-cell break-words">
                                     {item.notes || "-"}
                                   </td>
                                 </tr>

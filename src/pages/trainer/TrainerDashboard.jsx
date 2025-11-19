@@ -821,7 +821,7 @@ export default function TrainerDashboard() {
             />
           </div>
           {!shouldHideMain && (
-            <main className="p-6 md:p-8 pt-20 pb-40 relative z-10 min-h-[120vh]">
+            <main className="p-4 sm:p-6 md:p-8 pt-16 sm:pt-20 pb-20 sm:pb-40 relative z-10 min-h-[120vh]">
               <div className="max-w-7xl h-max mx-auto">{mainSection}</div>
             </main>
           )}

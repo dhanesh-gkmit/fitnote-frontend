@@ -48,12 +48,11 @@ const TainerLogin = () => {
 
       <div className="h-screen overflow-hidden bg-gradient-to-b from-[#071019] via-[#071822] to-[#02161a] flex items-center justify-center">
         <div className="relative w-full h-screen max-h-screen bg-[#0E1A20] rounded-none shadow-2xl overflow-hidden border border-gray-700/50 flex flex-col">
-          
           {/* Header */}
-          <div className="flex items-center justify-between p-4 border-b border-gray-700/50">
+          <div className="flex items-center justify-between p-3 sm:p-4 border-b border-gray-700/50">
             <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-green-500"></span>
-              <div className="text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#5efc7d] to-[#49f0b6]">
+              <span className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-green-500"></span>
+              <div className="text-xl sm:text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#5efc7d] to-[#49f0b6]">
                 Fit<span className="text-white">Note</span>
               </div>
             </div>
@@ -61,7 +60,7 @@ const TainerLogin = () => {
 
           {/* Background + Form */}
           <div
-            className="flex-grow flex items-center justify-center max-h-full"
+            className="flex-grow flex items-center justify-center max-h-full overflow-y-auto"
             style={{
               backgroundImage: `url(${bg})`,
               backgroundSize: "cover",
@@ -69,9 +68,9 @@ const TainerLogin = () => {
               backgroundRepeat: "no-repeat",
             }}
           >
-            <div className="w-full max-w-sm p-8">
+            <div className="w-full max-w-sm p-4 sm:p-6 md:p-8">
               <form onSubmit={handleSubmit}>
-                <h2 className="text-2xl font-bold text-green-400 mb-6 text-center">
+                <h2 className="text-xl sm:text-2xl font-bold text-green-400 mb-6 text-center">
                   TRAINER ACCESS
                 </h2>
 
@@ -122,7 +121,6 @@ const TainerLogin = () => {
               </form>
             </div>
           </div>
-
         </div>
       </div>
     </>

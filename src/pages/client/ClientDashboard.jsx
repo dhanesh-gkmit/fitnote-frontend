@@ -101,8 +101,8 @@ export default function ClientDashboard() {
             />
           </div>
 
-          <main className="p-6 md:p-8 pt-20 pb-40 relative z-10">
-            <div className="max-w-7xl mx-auto space-y-8">
+          <main className="p-4 sm:p-6 md:p-8 pt-16 sm:pt-20 pb-20 sm:pb-40 relative z-10">
+            <div className="max-w-7xl mx-auto space-y-6 sm:space-y-8">
               <SectionWrapper title="Assigned Workouts" loading={assignedWorkoutsLoading}>
                 <AssignedWorkoutsSection workouts={assignedWorkouts} />
               </SectionWrapper>
@@ -137,9 +137,9 @@ export default function ClientDashboard() {
 /* small components (same as trainer style) */
 function SectionWrapper({ title, loading, children }) {
   return (
-    <section className="bg-black/30 border border-white/10 rounded-2xl p-6">
-      <h2 className="text-xl font-semibold mb-4">{title}</h2>
-      {loading ? <div>Loading...</div> : <div>{children}</div>}
+    <section className="bg-black/30 border border-white/10 rounded-2xl p-4 sm:p-6">
+      <h2 className="text-lg sm:text-xl font-semibold mb-4">{title}</h2>
+      {loading ? <div className="text-sm text-[#9bd8c4]">Loading...</div> : <div>{children}</div>}
     </section>
   );
 }
@@ -149,12 +149,12 @@ function AssignedWorkoutsSection({ workouts = [] }) {
   return (
     <ul className="space-y-3">
       {workouts.map((w) => (
-        <li key={w._id || w.id} className="p-3 bg-white/5 rounded-lg flex justify-between items-center">
-          <div>
-            <div className="font-medium">{w.name}</div>
-            <div className="text-xs text-white/60">{w.notes || w.description}</div>
+        <li key={w._id || w.id} className="p-3 sm:p-4 bg-white/5 rounded-lg flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 sm:gap-4">
+          <div className="flex-1 min-w-0">
+            <div className="font-medium break-words">{w.name}</div>
+            <div className="text-xs text-white/60 break-words">{w.notes || w.description}</div>
           </div>
-          <div className="text-xs text-white/60">Assigned: {w.assignedOn || w.assigned_on || w.date}</div>
+          <div className="text-xs text-white/60 whitespace-nowrap">Assigned: {w.assignedOn || w.assigned_on || w.date}</div>
         </li>
       ))}
     </ul>
@@ -166,12 +166,12 @@ function AssignedDietsSection({ diets = [] }) {
   return (
     <ul className="space-y-3">
       {diets.map((d) => (
-        <li key={d._id || d.id} className="p-3 bg-white/5 rounded-lg flex justify-between items-center">
-          <div>
-            <div className="font-medium">{d.name}</div>
-            <div className="text-xs text-white/60">{d.goal}</div>
+        <li key={d._id || d.id} className="p-3 sm:p-4 bg-white/5 rounded-lg flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 sm:gap-4">
+          <div className="flex-1 min-w-0">
+            <div className="font-medium break-words">{d.name}</div>
+            <div className="text-xs text-white/60 break-words">{d.goal}</div>
           </div>
-          <div className="text-xs text-white/60">Assigned: {d.assignedOn || d.assigned_on || d.date}</div>
+          <div className="text-xs text-white/60 whitespace-nowrap">Assigned: {d.assignedOn || d.assigned_on || d.date}</div>
         </li>
       ))}
     </ul>
@@ -183,12 +183,12 @@ function PastWorkoutsSection({ history = [] }) {
   return (
     <ul className="space-y-3">
       {history.map((h) => (
-        <li key={h._id || h.id} className="p-3 bg-white/5 rounded-lg flex justify-between items-center">
-          <div>
-            <div className="font-medium">{h.name}</div>
+        <li key={h._id || h.id} className="p-3 sm:p-4 bg-white/5 rounded-lg flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 sm:gap-4">
+          <div className="flex-1 min-w-0">
+            <div className="font-medium break-words">{h.name}</div>
             <div className="text-xs text-white/60">{h.date}</div>
           </div>
-          <div className={`text-xs ${h.status === "completed" ? "text-green-300" : "text-yellow-300"}`}>{h.status}</div>
+          <div className={`text-xs whitespace-nowrap ${h.status === "completed" ? "text-green-300" : "text-yellow-300"}`}>{h.status}</div>
         </li>
       ))}
     </ul>

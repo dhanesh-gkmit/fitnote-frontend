@@ -134,19 +134,19 @@ export default function WorkoutDetailModal({
   if (!workout) return null;
 
   return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center px-4">
+    <div className="fixed inset-0 z-40 flex items-center justify-center px-4 py-4">
       <div className="absolute inset-0 bg-black/70" onClick={onClose} />
-      <div className="relative z-50 w-full max-w-4xl rounded-2xl border border-white/10 bg-[#020c0b]/95 p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h2 className="text-2xl font-semibold text-[#d7f7ec]">
+      <div className="relative z-50 w-full max-w-4xl rounded-2xl border border-white/10 bg-[#020c0b]/95 p-4 sm:p-6 md:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 mb-4 sm:mb-6">
+          <div className="flex-1 min-w-0">
+            <h2 className="text-xl sm:text-2xl font-semibold text-[#d7f7ec] break-words">
               {workout.name}
             </h2>
             <p className="text-sm text-[#9bd8c4] mt-1">Day: {day}</p>
           </div>
           <button
             onClick={onClose}
-            className="text-[#9bd8c4] hover:text-white text-2xl"
+            className="text-[#9bd8c4] hover:text-white text-2xl sm:text-3xl"
           >
             ×
           </button>
@@ -158,36 +158,36 @@ export default function WorkoutDetailModal({
           </div>
         )}
 
-        <div className="mb-6">
-          <h3 className="text-xl font-semibold text-[#d7f7ec] mb-4">
+        <div className="mb-4 sm:mb-6">
+          <h3 className="text-lg sm:text-xl font-semibold text-[#d7f7ec] mb-3 sm:mb-4">
             Exercises
           </h3>
-          <div className="space-y-4">
+          <div className="space-y-3 sm:space-y-4">
             {workout.exercises?.map((exercise, exIdx) => (
               <div
                 key={exIdx}
-                className="bg-white/5 rounded-lg p-4 border border-white/10"
+                className="bg-white/5 rounded-lg p-3 sm:p-4 border border-white/10"
               >
-                <div className="font-medium text-[#d7f7ec] mb-3">
+                <div className="font-medium text-sm sm:text-base text-[#d7f7ec] mb-2 sm:mb-3 break-words">
                   {exercise.exercise_name}
                 </div>
-                <div className="grid grid-cols-4 gap-2 text-sm text-[#9bd8c4] mb-2">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm text-[#9bd8c4] mb-2">
                   <div>Set</div>
-                  <div>Expected Weight</div>
-                  <div>Expected Reps</div>
+                  <div className="hidden sm:block">Expected Weight</div>
+                  <div className="hidden sm:block">Expected Reps</div>
                   <div>Sets: {exercise.planned_sets || 0}</div>
                 </div>
                 {Array.from({ length: exercise.planned_sets || 0 }).map(
                   (_, setIdx) => (
                     <div
                       key={setIdx}
-                      className="grid grid-cols-3 gap-2 text-sm mb-2"
+                      className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs sm:text-sm mb-2"
                     >
                       <div className="text-[#9bd8c4]">Set {setIdx + 1}</div>
                       <div className="text-[#d7f7ec]">
                         {exercise.planned_weights?.[setIdx] ?? "-"} kg
                       </div>
-                      <div className="text-[#d7f7ec]">
+                      <div className="text-[#d7f7ec] hidden sm:block">
                         {exercise.planned_reps?.[setIdx] ?? "-"} reps
                       </div>
                     </div>
@@ -254,20 +254,20 @@ export default function WorkoutDetailModal({
                     </div>
 
                     {/* Sets Comparison */}
-                    <div className="mb-4 grid grid-cols-2 gap-3">
+                    <div className="mb-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-sm text-[#9bd8c4] mb-1">
+                        <label className="block text-xs sm:text-sm text-[#9bd8c4] mb-1">
                           Expected Sets
                         </label>
-                        <div className="rounded-lg bg-[#052a28] border border-[#0f544f] px-4 py-2 text-[#d7f7ec]">
+                        <div className="rounded-lg bg-[#052a28] border border-[#0f544f] px-3 sm:px-4 py-2 text-sm sm:text-base text-[#d7f7ec]">
                           {ex.expectedSets || "-"}
                         </div>
                       </div>
                       <div>
-                        <label className="block text-sm text-[#9bd8c4] mb-1">
+                        <label className="block text-xs sm:text-sm text-[#9bd8c4] mb-1">
                           Attained Sets
                         </label>
-                        <div className="rounded-lg bg-[#052a28] border border-[#0f544f] px-4 py-2 text-[#d7f7ec]">
+                        <div className="rounded-lg bg-[#052a28] border border-[#0f544f] px-3 sm:px-4 py-2 text-sm sm:text-base text-[#d7f7ec]">
                           {ex.attainedSets || ex.expectedSets || "-"}
                         </div>
                         <p className="text-xs text-[#9bd8c4]/70 mt-1">

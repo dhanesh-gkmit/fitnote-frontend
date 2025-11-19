@@ -69,7 +69,7 @@ export default function ClientHistoryPage() {
                 onSignOut={handleSignOut}
               />
             </div>
-            <main className="p-6 md:p-8 pt-20 relative z-10">
+            <main className="p-4 sm:p-6 md:p-8 pt-16 sm:pt-20 relative z-10">
               <div className="max-w-6xl mx-auto">
                 <div className="text-center text-[#9bd8c4]">Loading client data…</div>
               </div>
@@ -95,16 +95,16 @@ export default function ClientHistoryPage() {
             />
           </div>
 
-          <main className="p-6 md:p-8 pt-20 relative z-10">
+          <main className="p-4 sm:p-6 md:p-8 pt-16 sm:pt-20 relative z-10">
             <div className="max-w-6xl mx-auto">
-              <div className="flex items-center gap-4 mb-6">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 mb-6">
                 <button
                   onClick={() => navigate("/trainer/clients")}
-                  className="px-4 py-2 rounded-lg border border-[#15e38a] text-[#15e38a] hover:bg-[#15e38a]/10 text-sm font-medium"
+                  className="px-3 sm:px-4 py-2 rounded-lg border border-[#15e38a] text-[#15e38a] hover:bg-[#15e38a]/10 text-xs sm:text-sm font-medium whitespace-nowrap"
                 >
                   ← Back
                 </button>
-                <h1 className="text-3xl font-semibold text-[#d7f7ec]">Workout History</h1>
+                <h1 className="text-2xl sm:text-3xl font-semibold text-[#d7f7ec]">Workout History</h1>
               </div>
 
               <ClientInfoCard client={client} />
@@ -114,7 +114,7 @@ export default function ClientHistoryPage() {
                   <p className="text-[#9bd8c4]">No workout history available for this client.</p>
                 </div>
               ) : (
-                <div className="space-y-6 max-h-[75vh] overflow-y-auto">
+                <div className="space-y-4 sm:space-y-6 max-h-[75vh] overflow-y-auto">
                   {workoutHistory.map((history) => {
               const workout = history.workout;
               const performedDate = history.performed_date
@@ -123,11 +123,11 @@ export default function ClientHistoryPage() {
               return (
                 <div
                   key={history._id}
-                  className="rounded-2xl border border-white/10 bg-black/45 backdrop-blur-lg p-6 space-y-4"
+                  className="rounded-2xl border border-white/10 bg-black/45 backdrop-blur-lg p-4 sm:p-6 space-y-4"
                 >
                   <div className="flex items-start justify-between">
-                    <div>
-                      <h3 className="text-xl font-semibold text-[#d7f7ec]">
+                    <div className="flex-1 min-w-0">
+                      <h3 className="text-lg sm:text-xl font-semibold text-[#d7f7ec] break-words">
                         {workout?.name || history.workout_name || "Unknown Workout"}
                       </h3>
                       <div className="mt-2 space-y-1 text-sm text-[#9bd8c4]">
@@ -138,7 +138,7 @@ export default function ClientHistoryPage() {
                           <span className="font-medium">Date:</span> {performedDate}
                         </p>
                         {history.notes && (
-                          <p>
+                          <p className="break-words">
                             <span className="font-medium">Notes:</span> {history.notes}
                           </p>
                         )}
@@ -147,23 +147,23 @@ export default function ClientHistoryPage() {
                   </div>
 
                   {Array.isArray(history.exerciseLogs) && history.exerciseLogs.length > 0 && (
-                    <div className="overflow-x-auto">
-                      <table className="min-w-full text-sm text-[#d7f7ec] border-t border-white/5">
+                    <div className="overflow-x-auto -mx-4 sm:mx-0">
+                      <table className="min-w-full text-xs sm:text-sm text-[#d7f7ec] border-t border-white/5">
                         <thead>
                           <tr className="text-[#15e38a]">
-                            <th className="px-4 py-3 text-left font-semibold">Exercise</th>
-                            <th className="px-4 py-3 text-left font-semibold">Weight (kg)</th>
-                            <th className="px-4 py-3 text-left font-semibold">Reps</th>
-                            <th className="px-4 py-3 text-left font-semibold">Sets</th>
+                            <th className="px-2 sm:px-4 py-2 sm:py-3 text-left font-semibold">Exercise</th>
+                            <th className="px-2 sm:px-4 py-2 sm:py-3 text-left font-semibold">Weight (kg)</th>
+                            <th className="px-2 sm:px-4 py-2 sm:py-3 text-left font-semibold">Reps</th>
+                            <th className="px-2 sm:px-4 py-2 sm:py-3 text-left font-semibold">Sets</th>
                           </tr>
                         </thead>
                         <tbody>
                           {history.exerciseLogs.map((log, idx) => (
                             <tr key={log._id || idx}>
-                              <td className="px-4 py-3 align-top">{log.exercise_name || "—"}</td>
-                              <td className="px-4 py-3 align-top">{log.weight || "—"}</td>
-                              <td className="px-4 py-3 align-top">{log.reps || "—"}</td>
-                              <td className="px-4 py-3 align-top">{log.sets || "—"}</td>
+                              <td className="px-2 sm:px-4 py-2 sm:py-3 align-top break-words">{log.exercise_name || "—"}</td>
+                              <td className="px-2 sm:px-4 py-2 sm:py-3 align-top">{log.weight || "—"}</td>
+                              <td className="px-2 sm:px-4 py-2 sm:py-3 align-top">{log.reps || "—"}</td>
+                              <td className="px-2 sm:px-4 py-2 sm:py-3 align-top">{log.sets || "—"}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -174,13 +174,13 @@ export default function ClientHistoryPage() {
                   {Array.isArray(workout?.exercises) && workout.exercises.length > 0 && (
                     <div className="mt-4 pt-4 border-t border-white/5">
                       <p className="text-sm font-medium text-[#9bd8c4] mb-2">Planned Exercises:</p>
-                      <div className="overflow-x-auto">
-                        <table className="min-w-full text-sm text-[#d7f7ec]">
+                      <div className="overflow-x-auto -mx-4 sm:mx-0">
+                        <table className="min-w-full text-xs sm:text-sm text-[#d7f7ec]">
                           <thead>
                             <tr className="text-[#15e38a]">
-                              <th className="px-4 py-3 text-left font-semibold">Exercise</th>
-                              <th className="px-4 py-3 text-left font-semibold">Sets</th>
-                              <th className="px-4 py-3 text-left font-semibold">Weight × Reps</th>
+                              <th className="px-2 sm:px-4 py-2 sm:py-3 text-left font-semibold">Exercise</th>
+                              <th className="px-2 sm:px-4 py-2 sm:py-3 text-left font-semibold">Sets</th>
+                              <th className="px-2 sm:px-4 py-2 sm:py-3 text-left font-semibold">Weight × Reps</th>
                             </tr>
                           </thead>
                           <tbody>
@@ -202,9 +202,9 @@ export default function ClientHistoryPage() {
 
                               return (
                                 <tr key={exercise._id || `${workout._id}-${exercise.exercise_name}`}>
-                                  <td className="px-4 py-3 align-top">{exercise.exercise_name}</td>
-                                  <td className="px-4 py-3 align-top">{displayedSets ?? "—"}</td>
-                                  <td className="px-4 py-3 align-top">
+                                  <td className="px-2 sm:px-4 py-2 sm:py-3 align-top break-words">{exercise.exercise_name}</td>
+                                  <td className="px-2 sm:px-4 py-2 sm:py-3 align-top">{displayedSets ?? "—"}</td>
+                                  <td className="px-2 sm:px-4 py-2 sm:py-3 align-top">
                                     {pairs.length ? (
                                       <div className="space-y-1">
                                         {pairs.map((pair, idx) => (

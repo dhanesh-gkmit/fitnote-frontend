@@ -82,9 +82,9 @@ export default function PastWorkoutsPage() {
             />
           </div>
 
-          <main className="p-6 md:p-8 pt-20 pb-40 relative z-10">
+          <main className="p-4 sm:p-6 md:p-8 pt-16 sm:pt-20 pb-20 sm:pb-40 relative z-10">
             <div className="max-w-7xl mx-auto">
-              <h1 className="text-3xl font-bold text-[#d7f7ec] mb-8">
+              <h1 className="text-2xl sm:text-3xl font-bold text-[#d7f7ec] mb-6 sm:mb-8">
                 Past Workouts
               </h1>
 
@@ -99,16 +99,16 @@ export default function PastWorkoutsPage() {
                   {pastWorkouts.map((workout) => (
                     <div
                       key={workout._id}
-                      className="bg-black/30 border border-white/10 rounded-2xl p-6"
+                      className="bg-black/30 border border-white/10 rounded-2xl p-4 sm:p-6"
                     >
-                      <div className="flex items-center justify-between mb-4">
-                        <div>
-                          <h2 className="text-xl font-semibold text-[#d7f7ec]">
+                      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 gap-2">
+                        <div className="flex-1 min-w-0">
+                          <h2 className="text-lg sm:text-xl font-semibold text-[#d7f7ec] break-words">
                             {workout.workout_name ||
                               workout.workout?.name ||
                               "Workout"}
                           </h2>
-                          <p className="text-sm text-[#9bd8c4] mt-1">
+                          <p className="text-sm text-[#9bd8c4] mt-1 break-words">
                             {workout.performed_day} -{" "}
                             {formatDate(workout.performed_date)}
                           </p>
@@ -117,29 +117,29 @@ export default function PastWorkoutsPage() {
 
                       {workout.exerciseLogs &&
                         workout.exerciseLogs.length > 0 && (
-                          <div className="mt-4 overflow-x-auto">
-                            <table className="w-full border-collapse">
+                          <div className="mt-4 overflow-x-auto -mx-4 sm:mx-0">
+                            <table className="w-full border-collapse text-xs sm:text-sm">
                               <thead>
                                 <tr className="bg-white/5">
-                                  <th className="border border-white/10 px-4 py-2 text-left text-[#d7f7ec] font-semibold text-sm">
+                                  <th className="border border-white/10 px-2 sm:px-4 py-2 text-left text-[#d7f7ec] font-semibold">
                                     Exercise
                                   </th>
-                                  <th className="border border-white/10 px-4 py-2 text-center text-[#d7f7ec] font-semibold text-sm">
+                                  <th className="border border-white/10 px-2 sm:px-4 py-2 text-center text-[#d7f7ec] font-semibold">
                                     Expected Sets
                                   </th>
-                                  <th className="border border-white/10 px-4 py-2 text-center text-[#d7f7ec] font-semibold text-sm">
+                                  <th className="border border-white/10 px-2 sm:px-4 py-2 text-center text-[#d7f7ec] font-semibold">
                                     Attained Sets
                                   </th>
-                                  <th className="border border-white/10 px-4 py-2 text-left text-[#d7f7ec] font-semibold text-sm">
-                                    Expected Weights (kg)
+                                  <th className="border border-white/10 px-2 sm:px-4 py-2 text-left text-[#d7f7ec] font-semibold hidden md:table-cell">
+                                    Expected Weights
                                   </th>
-                                  <th className="border border-white/10 px-4 py-2 text-left text-[#d7f7ec] font-semibold text-sm">
-                                    Attained Weights (kg)
+                                  <th className="border border-white/10 px-2 sm:px-4 py-2 text-left text-[#d7f7ec] font-semibold hidden md:table-cell">
+                                    Attained Weights
                                   </th>
-                                  <th className="border border-white/10 px-4 py-2 text-left text-[#d7f7ec] font-semibold text-sm">
+                                  <th className="border border-white/10 px-2 sm:px-4 py-2 text-left text-[#d7f7ec] font-semibold hidden lg:table-cell">
                                     Expected Reps
                                   </th>
-                                  <th className="border border-white/10 px-4 py-2 text-left text-[#d7f7ec] font-semibold text-sm">
+                                  <th className="border border-white/10 px-2 sm:px-4 py-2 text-left text-[#d7f7ec] font-semibold hidden lg:table-cell">
                                     Attained Reps
                                   </th>
                                 </tr>
@@ -154,27 +154,27 @@ export default function PastWorkoutsPage() {
 
                                   return (
                                     <tr key={idx} className="hover:bg-white/5">
-                                      <td className="border border-white/10 px-4 py-2 text-[#d7f7ec]">
+                                      <td className="border border-white/10 px-2 sm:px-4 py-2 text-[#d7f7ec] break-words">
                                         {log.exerciseName ||
                                           log.exercise_name ||
                                           "-"}
                                       </td>
-                                      <td className="border border-white/10 px-4 py-2 text-center text-[#9bd8c4]">
+                                      <td className="border border-white/10 px-2 sm:px-4 py-2 text-center text-[#9bd8c4]">
                                         {log.plannedSets ?? "-"}
                                       </td>
-                                      <td className="border border-white/10 px-4 py-2 text-center text-[#15e38a] font-medium">
+                                      <td className="border border-white/10 px-2 sm:px-4 py-2 text-center text-[#15e38a] font-medium">
                                         {log.attainedSets ?? "-"}
                                       </td>
-                                      <td className="border border-white/10 px-4 py-2 text-[#9bd8c4]">
+                                      <td className="border border-white/10 px-2 sm:px-4 py-2 text-[#9bd8c4] hidden md:table-cell break-words">
                                         {formatArray(log.plannedWeights)}
                                       </td>
-                                      <td className="border border-white/10 px-4 py-2 text-[#15e38a] font-medium">
+                                      <td className="border border-white/10 px-2 sm:px-4 py-2 text-[#15e38a] font-medium hidden md:table-cell break-words">
                                         {formatArray(log.attainedWeights)}
                                       </td>
-                                      <td className="border border-white/10 px-4 py-2 text-[#9bd8c4]">
+                                      <td className="border border-white/10 px-2 sm:px-4 py-2 text-[#9bd8c4] hidden lg:table-cell break-words">
                                         {formatArray(log.plannedReps)}
                                       </td>
-                                      <td className="border border-white/10 px-4 py-2 text-[#15e38a] font-medium">
+                                      <td className="border border-white/10 px-2 sm:px-4 py-2 text-[#15e38a] font-medium hidden lg:table-cell break-words">
                                         {formatArray(log.attainedReps)}
                                       </td>
                                     </tr>
