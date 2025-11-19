@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 
-import bg from "../../assets/backgroundImage.png";
+// Background image import
+import backgroundImage from "../../assets/backgroundImage.png";
 
 import Toast from "../../components/Toast";
 
@@ -21,18 +22,13 @@ const TainerLogin = () => {
     setErr(null);
 
     try {
-      const { message, user } = await login(username, password, "trainer");
-      setToast({ message: message || "Login successful", type: "success" });
+      await login(username, password, "trainer");
 
-      setTimeout(() => navigate("/trainer/clients", { replace: true }), 700);
-    } catch (err) {
-      const serverMsg =
-        err?.response?.data?.msg ||
-        err?.response?.data?.message ||
-        err?.message ||
-        "Login failed";
+      setToast({ message: "Login Successful!", type: "success" });
 
-      setToast({ message: serverMsg, type: "error" });
+      navigate("/",{replace:true})
+    } catch (error) {
+      setToast({ message: "Invalid Credentials", type: "error" });
     }
   };
 
@@ -48,7 +44,7 @@ const TainerLogin = () => {
 
       <div className="h-screen overflow-hidden bg-gradient-to-b from-[#071019] via-[#071822] to-[#02161a] flex items-center justify-center">
         <div className="relative w-full h-screen max-h-screen bg-[#0E1A20] rounded-none shadow-2xl overflow-hidden border border-gray-700/50 flex flex-col">
-          
+
           {/* Header */}
           <div className="flex items-center justify-between p-4 border-b border-gray-700/50">
             <div className="flex items-center gap-2">
@@ -61,13 +57,8 @@ const TainerLogin = () => {
 
           {/* Background + Form */}
           <div
-            className="flex-grow flex items-center justify-center max-h-full"
-            style={{
-              backgroundImage: `url(${bg})`,
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-              backgroundRepeat: "no-repeat",
-            }}
+            className="flex-grow flex items-center justify-center max-h-full bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: `url(${backgroundImage})` }}
           >
             <div className="w-full max-w-sm p-8">
               <form onSubmit={handleSubmit}>

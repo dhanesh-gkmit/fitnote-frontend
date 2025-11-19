@@ -4,73 +4,97 @@ import { useAuth } from "../context/AuthContext.jsx";
 import ProtectedRoute from "../components/ProtectedRoute.jsx";
 import Forbidden from "../pages/Forbidden.jsx";
 
-import Login from "../pages/client/ClientLogin.jsx";
+import ClientLogin from "../pages/client/ClientLogin.jsx";
 import TrainerLogin from "../pages/trainer/TrainerLogin.jsx";
 
-// TRAINER
 import TrainerDashboard from "../pages/trainer/TrainerDashboard";
-
-// CLIENT
 import ClientDashboard from "../pages/client/ClientDashboard";
-import ClientLogin from "../pages/client/ClientLogin.jsx";
+
+//CONSTANTS IN THE SAME FILE
+const ROUTES = {
+  CLIENT_LOGIN: "/login",
+  TRAINER_LOGIN: "/trainer-login",
+
+  TRAINER_DASHBOARD: "/trainer/dashboard",
+  CLIENT_DASHBOARD: "/client/dashboard",
+
+  FORBIDDEN: "/forbidden",
+  ROOT: "/",
+  NOT_FOUND: "*",
+};
+
+const ROLES = {
+  CLIENT: "client",
+  TRAINER: "trainer",
+};
 
 function AppRoutes() {
   const { user, initializing } = useAuth();
 
-  if (initializing) return <div>Loading...</div>;
+  if (initializing) {
+    return (
+      <div className="h-screen w-full flex items-center justify-center bg-gray-900">
+        <div className="w-10 h-10 border-4 border-gray-300 border-t-transparent rounded-full animate-spin"></div>
+      </div>
+    );
+  }
 
+
+  // UNAUTHENTICATED ROUTES
   if (!user) {
     return (
       <Routes>
-        <Route path="/login" element={<ClientLogin/>} />
-        <Route path="*" element={<Navigate to="/login" replace />} />
-        <Route path="/trainer-login" element={<TrainerLogin/>}/>
+        <Route path={ROUTES.CLIENT_LOGIN} element={<ClientLogin />} />
+        <Route path={ROUTES.TRAINER_LOGIN} element={<TrainerLogin />} />
+        <Route
+          path={ROUTES.NOT_FOUND}
+          element={<Navigate to={ROUTES.FORBIDDEN} replace />}
+        />
       </Routes>
     );
   }
 
+  // AUTHENTICATED ROUTES
   return (
     <Routes>
+      {/* Redirect root based on role */}
       <Route
-        path="/"
+        path={ROUTES.ROOT}
         element={
-          user.role === "trainer"
-            ? <Navigate to="/trainer/dashboard" replace />
-            : <Navigate to="/client/dashboard" replace />
+          user.role === ROLES.TRAINER
+            ? <Navigate to={ROUTES.TRAINER_DASHBOARD} replace />
+            : <Navigate to={ROUTES.CLIENT_DASHBOARD} replace />
         }
       />
 
       {/* TRAINER ROUTES */}
-      {user.role === "trainer" && (
-        <>
-          <Route
-            path="/trainer/dashboard"
-            element={
-              <ProtectedRoute requireRole="trainer">
-                <TrainerDashboard />
-              </ProtectedRoute>
-            }
-          />
-        </>
+      {user.role === ROLES.TRAINER && (
+        <Route
+          path={ROUTES.TRAINER_DASHBOARD}
+          element={
+            <ProtectedRoute requireRole={ROLES.TRAINER}>
+              <TrainerDashboard />
+            </ProtectedRoute>
+          }
+        />
       )}
 
       {/* CLIENT ROUTES */}
-      {user.role === "client" && (
-        <>
-          <Route
-            path="/client/dashboard"
-            element={
-              <ProtectedRoute requireRole="client">
-                <ClientDashboard />
-              </ProtectedRoute>
-            }
-          />
-        </>
+      {user.role === ROLES.CLIENT && (
+        <Route
+          path={ROUTES.CLIENT_DASHBOARD}
+          element={
+            <ProtectedRoute requireRole={ROLES.CLIENT}>
+              <ClientDashboard />
+            </ProtectedRoute>
+          }
+        />
       )}
-      
-      <Route path="/forbidden" element={<Forbidden />} />
+
+      <Route path={ROUTES.FORBIDDEN} element={<Forbidden />} />
+
       {/* fallback */}
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path={ROUTES.NOT_FOUND} element={<Navigate to={ROUTES.FORBIDDEN} replace />} />
     </Routes>
   );
 }
