@@ -1,4 +1,3 @@
-// src/pages/trainer/TrainerDashboard.jsx
 import React, { useEffect, useState, useCallback } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Sidebar from "../../components/Sidebar";
@@ -21,6 +20,7 @@ import {
   fetchDiets,
   fetchDietAssignOptions,
   assignDietToClient,
+  deleteDietSchedule,
   updateDiet,
 } from "../../services/dietService";
 import ClientsSection from "./components/ClientsSection";
@@ -377,6 +377,22 @@ export default function TrainerDashboard() {
       setCreatingDiet(false);
     }
   };
+  const handleDeleteDiet = async (diet) => {
+    const confirmed = window.confirm(`Are you sure you want to delete diet "${diet.name}"?`);
+    if (!confirmed) return;
+
+    try {
+      await deleteDietSchedule(trainerId, diet._id);
+
+      // refresh UI
+      await loadDiets();  // <-- same function you use for fetching diets
+
+    } catch (err) {
+      console.error(err);
+      alert("Failed to delete the diet.");
+    }
+  };
+
 
   const closeCreateDiet = () => {
     navigate("/trainer/clients", { replace: true });
@@ -577,17 +593,17 @@ export default function TrainerDashboard() {
 
   const mainSection = viewingWorkouts
     ? (
-        <WorkoutsSection
-          headingLabel={headingLabel}
-          workouts={workouts}
-          workoutsLoading={workoutsLoading}
-          onAssign={openAssignWorkoutModal}
-          onDelete={handleDeleteWorkout}
-          onEdit={openEditWorkoutModal}
-        />
-      )
+      <WorkoutsSection
+        headingLabel={headingLabel}
+        workouts={workouts}
+        workoutsLoading={workoutsLoading}
+        onAssign={openAssignWorkoutModal}
+        onDelete={handleDeleteWorkout}
+        onEdit={openEditWorkoutModal}
+      />
+    )
     : viewingDiets
-    ? (
+      ? (
         <DietsSection
           headingLabel={headingLabel}
           diets={diets}
@@ -596,7 +612,7 @@ export default function TrainerDashboard() {
           onEdit={openEditDietModal}
         />
       )
-    : (
+      : (
         <ClientsSection headingLabel={headingLabel} clients={clients} loading={clientsLoading} onDelete={handleDeleteClient} />
       );
 
@@ -614,13 +630,13 @@ export default function TrainerDashboard() {
               onSignOut={handleSignOut}
             />
           </div>
-           {!shouldHideMain && (
-           <main className="p-6 md:p-8 pt-20 relative z-10">
-             <div className="max-w-6xl mx-auto">{mainSection}</div>
-           </main>
+          {!shouldHideMain && (
+            <main className="p-6 md:p-8 pt-20 pb-40 relative z-10 min-h-[120vh]">
+              <div className="max-w-7xl h-max mx-auto">{mainSection}</div>
+            </main>
           )}
         </div>
-       </div>
+      </div>
 
       <AddClientModal
         open={showAddClient}
@@ -853,23 +869,23 @@ function convertWorkoutToForm(workout) {
     exercises:
       workout.exercises?.length
         ? workout.exercises.map((ex) => {
-            const maxPairs = Math.max(
-              ex.planned_sets ?? 0,
-              ex.planned_weights?.length || 0,
-              ex.planned_reps?.length || 0
-            );
-            const sets =
-              maxPairs > 0
-                ? Array.from({ length: maxPairs }, (_, idx) => ({
-                    weight: ex.planned_weights?.[idx] ?? "",
-                    reps: ex.planned_reps?.[idx] ?? "",
-                  }))
-                : [{ weight: "", reps: "" }];
-            return {
-              exercise_name: ex.exercise_name || "",
-              sets,
-            };
-          })
+          const maxPairs = Math.max(
+            ex.planned_sets ?? 0,
+            ex.planned_weights?.length || 0,
+            ex.planned_reps?.length || 0
+          );
+          const sets =
+            maxPairs > 0
+              ? Array.from({ length: maxPairs }, (_, idx) => ({
+                weight: ex.planned_weights?.[idx] ?? "",
+                reps: ex.planned_reps?.[idx] ?? "",
+              }))
+              : [{ weight: "", reps: "" }];
+          return {
+            exercise_name: ex.exercise_name || "",
+            sets,
+          };
+        })
         : initialWorkoutForm.exercises,
   };
 }
