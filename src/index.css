@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+/* keep default (allow), but use a class to lock scroll only when needed */
+html, body {
+  overflow: auto;
+  height: 100%;
+}
+
+/* add .no-scroll to <body> only when you open a modal */
+body.no-scroll {
+  overflow: hidden;
+}
 
 @keyframes slideIn {
   from {
@@ -15,3 +25,4 @@
 .animate-slide {
   animation: slideIn 0.3s ease-out;
 }
+

@@ -9,9 +9,8 @@ function App() {
   return (
     <AuthProvider>
       <div
+        className="min-h-screen w-full overflow-hidden"
         style={{
-          minHeight: "100vh",
-          minWidth: "1200px",
           backgroundImage: `url(${bgImage})`,
           backgroundSize: "cover",
           backgroundRepeat: "no-repeat",

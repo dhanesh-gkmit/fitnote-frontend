@@ -99,7 +99,7 @@ export default function PastWorkoutsPage() {
                   {pastWorkouts.map((workout) => (
                     <div
                       key={workout._id}
-                      className="bg-black/30 border border-white/10 rounded-2xl p-4 sm:p-6"
+                      className="bg-black/30 overflow-x-auto border border-white/10 rounded-2xl p-4 sm:p-6"
                     >
                       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 gap-2">
                         <div className="flex-1 min-w-0">

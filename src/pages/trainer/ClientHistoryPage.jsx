@@ -35,6 +35,7 @@ export default function ClientHistoryPage() {
       const data = await getSingleClient(trainerId, clientId);
       setClient(data.client);
       setWorkoutHistory(Array.isArray(data.workoutHistory) ? data.workoutHistory : []);
+      console.log("Fetched client data:", data);
     } catch (err) {
       const msg = err?.response?.data?.message || err?.response?.data?.msg || err?.message || "Failed to load client data.";
       pushToast("error", msg);
@@ -96,13 +97,13 @@ export default function ClientHistoryPage() {
           </div>
 
           <main className="p-4 sm:p-6 md:p-8 pt-16 sm:pt-20 relative z-10">
-            <div className="max-w-6xl mx-auto">
+            <div className="lg:max-w-6xl mx-auto">
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 mb-6">
                 <button
                   onClick={() => navigate("/trainer/clients")}
                   className="px-3 sm:px-4 py-2 rounded-lg border border-[#15e38a] text-[#15e38a] hover:bg-[#15e38a]/10 text-xs sm:text-sm font-medium whitespace-nowrap"
                 >
-                  ← Back
+                  ← Back 
                 </button>
                 <h1 className="text-2xl sm:text-3xl font-semibold text-[#d7f7ec]">Workout History</h1>
               </div>
@@ -148,7 +149,7 @@ export default function ClientHistoryPage() {
 
                   {Array.isArray(history.exerciseLogs) && history.exerciseLogs.length > 0 && (
                     <div className="overflow-x-auto -mx-4 sm:mx-0">
-                      <table className="min-w-full text-xs sm:text-sm text-[#d7f7ec] border-t border-white/5">
+                      <table className="lg:min-w-full text-xs sm:text-sm text-[#d7f7ec] border-t border-white/5">
                         <thead>
                           <tr className="text-[#15e38a]">
                             <th className="px-2 sm:px-4 py-2 sm:py-3 text-left font-semibold">Exercise</th>
