@@ -13,7 +13,6 @@
     "test:coverage": "vitest --coverage"
   },
   "dependencies": {
-    "@rollup/rollup-darwin-x64": "^4.53.2",
     "@tailwindcss/vite": "^4.1.17",
     "axios": "^1.13.2",
     "dotenv": "^17.2.3",
