@@ -11,7 +11,6 @@ function App() {
       <div
         style={{
           minHeight: "100vh",
-          minWidth: "1200px",
           backgroundImage: `url(${bgImage})`,
           backgroundSize: "cover",
           backgroundRepeat: "no-repeat",

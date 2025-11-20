@@ -1,13 +1,9 @@
 @import "tailwindcss";
 
-body {
-  /* Full-app background image */
-  background-image: url("./assets/backgroundImage.png");
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-attachment: fixed;
-  overflow: hidden;
+html, body, #root {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 @keyframes slideIn {
