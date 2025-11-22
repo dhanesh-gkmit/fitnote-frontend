@@ -95,7 +95,7 @@ export default function CreateWorkoutModal({
                   {exercise.sets.map((set, setIdx) => (
                     <div
                       key={setIdx}
-                      className="grid grid-cols-[1fr_1fr_auto] gap-3 items-center"
+                      className="grid sm:rid-cols-[1fr_auto] sm:grid-cols-[1fr_1fr_auto] gap-3 items-center"
                     >
                       <div className="flex items-center gap-2">
                         <span className="text-xs text-[#9bd8c4] whitespace-nowrap">

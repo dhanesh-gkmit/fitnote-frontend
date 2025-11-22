@@ -118,13 +118,13 @@ export default function WorkoutDetailModal({
       };
 
       await submitWorkoutReport(clientId, payload);
-      setAlreadySubmitted(true); 
+      setAlreadySubmitted(true);
       onSubmitted();
     } catch (err) {
       setError(
         err?.response?.data?.message ||
-          err?.message ||
-          "Failed to submit workout report"
+        err?.message ||
+        "Failed to submit workout report"
       );
     } finally {
       setSubmitting(false);
@@ -168,31 +168,37 @@ export default function WorkoutDetailModal({
                 key={exIdx}
                 className="bg-white/5 rounded-lg p-3 sm:p-4 border border-white/10"
               >
-                <div className="font-medium text-sm sm:text-base text-[#d7f7ec] mb-2 sm:mb-3 break-words">
-                  {exercise.exercise_name}
-                </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm text-[#9bd8c4] mb-2">
-                  <div>Set</div>
-                  <div className="hidden sm:block">Expected Weight</div>
-                  <div className="hidden sm:block">Expected Reps</div>
-                  <div>Sets: {exercise.planned_sets || 0}</div>
-                </div>
-                {Array.from({ length: exercise.planned_sets || 0 }).map(
-                  (_, setIdx) => (
-                    <div
-                      key={setIdx}
-                      className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs sm:text-sm mb-2"
-                    >
-                      <div className="text-[#9bd8c4]">Set {setIdx + 1}</div>
-                      <div className="text-[#d7f7ec]">
-                        {exercise.planned_weights?.[setIdx] ?? "-"} kg
-                      </div>
-                      <div className="text-[#d7f7ec] hidden sm:block">
-                        {exercise.planned_reps?.[setIdx] ?? "-"} reps
-                      </div>
+                <div className="overflow-x-auto scrollbar-hide">
+                  <div className="min-w-[500px]">
+                    <div className="font-medium text-sm sm:text-base text-[#d7f7ec] mb-2 sm:mb-3 break-words">
+                      {exercise.exercise_name}
                     </div>
-                  )
-                )}
+                    <div className="grid  grid-cols-4 gap-1 sm:gap-2 text-xs sm:text-sm text-[#9bd8c4] mb-2">
+                      <div>Set</div>
+                      <div className="sm:block">Expected Weight</div>
+                      <div className="sm:block">Expected Reps</div>
+                      <div>Total Sets: {exercise.planned_sets || 0}</div>
+                    </div>
+
+
+                    {Array.from({ length: exercise.planned_sets || 0 }).map(
+                      (_, setIdx) => (
+                        <div
+                          key={setIdx}
+                          className="grid grid-cols-4 gap-1 sm:gap-2 text-xs sm:text-sm mb-2"
+                        >
+                          <div className="text-[#9bd8c4]">Set {setIdx + 1}</div>
+                          <div className="text-[#d7f7ec]">
+                            {exercise.planned_weights?.[setIdx] ?? "-"} kg
+                          </div>
+                          <div className="text-[#d7f7ec]  sm:block">
+                            {exercise.planned_reps?.[setIdx] ?? "-"} reps
+                          </div>
+                        </div>
+                      )
+                    )}
+                  </div>
+                </div>
               </div>
             ))}
           </div>

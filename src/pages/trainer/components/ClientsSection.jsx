@@ -103,7 +103,12 @@ export default function ClientsSection({
       </div>
 
       {/* Mobile Card View */}
-      <div className="mt-6 md:hidden space-y-4">
+      {/* Mobile Card View */}
+      <div
+        className="mt-6 md:hidden space-y-4 h-[70vh] overflow-y-auto 
+        [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+      >
+
         {loading ? (
           <div className="p-6 text-center text-[#9bd8c4]">Loading…</div>
         ) : clients.length === 0 ? (
