@@ -91,7 +91,7 @@ export default function ClientDashboard() {
       <ClientSidebar open={isMobileSidebarOpen} onClose={() => setIsMobileSidebarOpen(false)} />
 
       <div className="flex-1 flex flex-col min-h-screen">
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex-1">
           <div className="sticky top-0 z-20 bg-black/20 backdrop-blur-xl border-b border-white/10">
             <Topbar
               username={user?.username || user?.name}

@@ -118,7 +118,7 @@ export default function WorkoutDetailModal({
       };
 
       await submitWorkoutReport(clientId, payload);
-      setAlreadySubmitted(true); // Mark as submitted after successful submission
+      setAlreadySubmitted(true); 
       onSubmitted();
     } catch (err) {
       setError(
@@ -386,6 +386,7 @@ export default function WorkoutDetailModal({
                     className="px-6 py-2 rounded-lg bg-[#15e38a] text-black font-semibold hover:bg-[#12c977] disabled:opacity-60 disabled:cursor-not-allowed"
                     disabled={submitting}
                   >
+                    Submit Report
                     {submitting ? "Submitting..." : "Submit Report"}
                   </button>
                 </div>

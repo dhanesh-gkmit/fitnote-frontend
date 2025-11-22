@@ -10,7 +10,7 @@ function App() {
     <AuthProvider>
       <div
         style={{
-          minHeight: "100vh",
+          maxHeight: "100vh",
           backgroundImage: `url(${bgImage})`,
           backgroundSize: "cover",
           backgroundRepeat: "no-repeat",

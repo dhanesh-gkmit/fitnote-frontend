@@ -22,7 +22,7 @@ export default function ClientsSection({
 
       {/* Desktop Table View */}
       <div className="mt-6 hidden md:block">
-        <div className="w-full rounded-2xl bg-black/40 border border-white/10 backdrop-blur-lg">
+        <div className="w-full rounded-2xl bg-black/40 border border-white/10 backdrop-blur-lg overflow-y-auto">
           <div className="h-[45rem] overflow-x-auto overflow-y-auto w-full [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
             <table className="min-w-[720px] w-full table-fixed">
               <thead>

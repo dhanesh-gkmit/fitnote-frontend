@@ -26,7 +26,7 @@ export default function AddClientModal({
               className="w-full rounded-lg bg-[#052a28] border border-[#0f544f] px-4 py-2 text-[#d7f7ec] focus:outline-none focus:ring-2 focus:ring-[#15e38a]"
               value={formData.username}
               onChange={(e) => onChange("username", e.target.value)}
-              placeholder="client.username"
+              placeholder="Client username"
             />
           </div>
           <div>
@@ -38,7 +38,7 @@ export default function AddClientModal({
               className="w-full rounded-lg bg-[#052a28] border border-[#0f544f] px-4 py-2 text-[#d7f7ec] focus:outline-none focus:ring-2 focus:ring-[#15e38a]"
               value={formData.password}
               onChange={(e) => onChange("password", e.target.value)}
-              placeholder="Strong password"
+              placeholder="Client password"
             />
           </div>
           <div>
