@@ -30,11 +30,13 @@ export default function PastWorkoutsPage() {
     try {
       const res = await fetchPastWorkouts(clientId);
       console.log("Fetched past workouts:", res);
+
       // backend usually sends { history: [...] } or { workoutHistory: [...] }
       const list =
         (Array.isArray(res?.history) && res.history) ||
         (Array.isArray(res?.workoutHistory) && res.workoutHistory) ||
         [];
+
       setPastWorkouts(list);
     } catch (err) {
       const msg =
@@ -109,7 +111,7 @@ export default function PastWorkoutsPage() {
                   No past workouts recorded.
                 </div>
               ) : (
-                <div className="space-y-4">
+                <div className="space-y-4 max-w-[380px] sm:max-w-[650px] md:max-w-[600px] lg:max-w-[800px] xl:max-w-[1000px] 2xl:max-w-7xl mx-auto">
                   {pastWorkouts.map((workout) => (
                     <div
                       key={workout._id}
@@ -132,9 +134,15 @@ export default function PastWorkoutsPage() {
                       {/* TABLE (CLIENT VIEW) */}
                       {Array.isArray(workout.exerciseLogs) &&
                         workout.exerciseLogs.length > 0 && (
-                          <div className="mt-4 w-full overflow-x-auto">
-                            <div className="inline-block min-w-[900px] w-full">
-                              <table className="w-full border-collapse text-xs sm:text-sm">
+                          <div className="mt-4 -mx-4 sm:mx-0">
+                            <div
+                              className="overflow-x-auto px-4 sm:px-0"
+                              style={{
+                                WebkitOverflowScrolling: "touch",
+                                overscrollBehaviorX: "contain",
+                              }}
+                            >
+                              <table className="min-w-[900px] w-full border-collapse text-xs sm:text-sm">
                                 <thead>
                                   <tr className="bg-white/5">
                                     <th className="border border-white/10 px-2 sm:px-4 py-2 text-left text-[#d7f7ec] font-semibold">
@@ -163,7 +171,9 @@ export default function PastWorkoutsPage() {
                                 <tbody>
                                   {workout.exerciseLogs.map((log, idx) => {
                                     const exerciseName =
-                                      log.exercise_name || log.exerciseName || "—";
+                                      log.exercise_name ||
+                                      log.exerciseName ||
+                                      "—";
 
                                     const plannedSets =
                                       log.planned_sets ??
@@ -178,13 +188,18 @@ export default function PastWorkoutsPage() {
                                       "—";
 
                                     const plannedWeights =
-                                      log.planned_weights || log.plannedWeights || [];
+                                      log.planned_weights ||
+                                      log.plannedWeights ||
+                                      [];
                                     const attainedWeights =
                                       log.attained_weights ||
                                       log.attainedWeights ||
                                       (log.weight != null ? [log.weight] : []);
 
-                                    const plannedReps = log.planned_reps || log.plannedReps || [];
+                                    const plannedReps =
+                                      log.planned_reps ||
+                                      log.plannedReps ||
+                                      [];
                                     const attainedReps =
                                       log.attained_reps ||
                                       log.attainedReps ||
@@ -221,8 +236,6 @@ export default function PastWorkoutsPage() {
                             </div>
                           </div>
                         )}
-
-
                     </div>
                   ))}
                 </div>
