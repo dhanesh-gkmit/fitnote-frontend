@@ -15,50 +15,69 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 2. Setup Node.js
+      # 2. Setup Node.js with caching
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: 'npm'
 
       # 3. Install Dependencies
       - name: Install dependencies
         run: npm ci
 
-      # 4. Run Tests
+      # 4. Run Linting (optional but recommended)
+      - name: Run linter
+        run: npm run lint
+        continue-on-error: true
+
+      # 5. Run Tests
       - name: Run tests
         run: npm test
 
-      # 5. Create Production Build
+      # 6. Create Production Build
       - name: Build project
         run: npm run build
 
-      # 6. Add SSH Private Key
-      - name: Add SSH key
-        uses: webfactory/ssh-agent@v0.9.0
-        with:
-          ssh-private-key: ${{ secrets.EC2_SSH_KEY_FRONTEND }}
+      # 7. Setup SSH
+      - name: Setup SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.EC2_SSH_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H ${{ secrets.EC2_HOST }} >> ~/.ssh/known_hosts
 
-      # 7. Copy build files to EC2 (optional for static)
-      # skipping because you are using git pull on EC2
-
-      # 8. Deploy on EC2
+      # 9. Deploy on EC2
       - name: Deploy to EC2
         run: |
-          ssh -o StrictHostKeyChecking=no ${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }} << 'EOF'
-            cd ~/fitnote-frontend
+          ssh ${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }} << 'EOF'
+            set -e
+            
+            cd ${{ secrets.EC2_FRONTEND_DIR }}
 
             echo " Pulling latest code from repo..."
             git pull origin development
 
             echo " Installing dependencies..."
-            npm ci
+            npm ci --production=false
 
-            echo "Building production build..."
+            echo " Building production build..."
             npm run build
 
-            echo " Restarting PM2..."
+            echo "Restarting PM2..."
             pm2 restart fitnote-frontend || pm2 start npm --name fitnote-frontend -- run preview
 
-            echo " Deployment completed!"
+            echo "Deployment completed successfully!"
           EOF
+
+      # 10. Verify Deployment
+      - name: Verify deployment
+        run: |
+          ssh ${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }} << 'EOF'
+            pm2 status fitnote-frontend
+          EOF
+
+      # 11. Notify on failure (optional)
+      - name: Notify on failure
+        if: failure()
+        run: echo "Deployment failed! Check the logs above."
