@@ -1,61 +1,64 @@
-name: Frontend Dev CI/CD
+name: Frontend CI/CD
 
 on:
   push:
-    branches: [ "development" ]
+    branches: ["development"]
   pull_request:
-    branches: [ "development" ]
+    branches: ["development"]
 
 jobs:
-  ci:
+  ci-cd:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
+      # 1. Checkout Code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      # 2. Setup Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: Install dependencies (clean)
+      # 3. Install Dependencies
+      - name: Install dependencies
         run: npm ci
 
-      - name: Run Vitest tests
+      # 4. Run Tests
+      - name: Run tests
         run: npm test
 
-      - name: Build frontend (Vite)
+      # 5. Create Production Build
+      - name: Build project
         run: npm run build
 
-  deploy:
-    runs-on: ubuntu-latest
-    needs: ci
-    if: github.ref == 'refs/heads/development' && github.event_name == 'push'
-
-    env:
-      EC2_USER: ubuntu
-      EC2_HOST: 35.173.36.96
-      EC2_FRONTEND_DIR: /home/ubuntu/fitnote-frontend
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Start SSH agent
+      # 6. Add SSH Private Key
+      - name: Add SSH key
         uses: webfactory/ssh-agent@v0.9.0
         with:
-          ssh-private-key: ${{ secrets.EC2_SSH_KEY }}
+          ssh-private-key: ${{ secrets.EC2_SSH_KEY_FRONTEND }}
 
-      - name: Deploy frontend (development) to EC2
+      # 7. Copy build files to EC2 (optional for static)
+      # skipping because you are using git pull on EC2
+
+      # 8. Deploy on EC2
+      - name: Deploy to EC2
         run: |
-          ssh -o StrictHostKeyChecking=no $EC2_USER@$EC2_HOST << 'EOF'
-          set -e
-          cd $EC2_FRONTEND_DIR
-          git fetch origin
-          git checkout development
-          git reset --hard origin/development
-          npm ci
-          npm run build
-          pm2 restart fitnote-frontend-dev
+          ssh -o StrictHostKeyChecking=no ${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }} << 'EOF'
+            cd ~/fitnote-frontend
+
+            echo " Pulling latest code from repo..."
+            git pull origin development
+
+            echo " Installing dependencies..."
+            npm ci
+
+            echo "Building production build..."
+            npm run build
+
+            echo " Restarting PM2..."
+            pm2 restart fitnote-frontend || pm2 start npm --name fitnote-frontend -- run preview
+
+            echo " Deployment completed!"
           EOF
