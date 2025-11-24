@@ -33,6 +33,11 @@ jobs:
     needs: ci
     if: github.ref == 'refs/heads/development' && github.event_name == 'push'
 
+    env:
+      EC2_USER: ubuntu
+      EC2_HOST: 35.173.36.96
+      EC2_FRONTEND_DIR: /home/ubuntu/fitnote-frontend
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -44,10 +49,12 @@ jobs:
 
       - name: Deploy frontend (development) to EC2
         run: |
-          ssh -o StrictHostKeyChecking=no ${{ secrets.EC2_USER }}@${{ 35.173.36.96 }} << 'EOF'
-          cd ${{ secrets.EC2_FRONTEND_DIR }}
+          ssh -o StrictHostKeyChecking=no $EC2_USER@$EC2_HOST << 'EOF'
+          set -e
+          cd $EC2_FRONTEND_DIR
+          git fetch origin
           git checkout development
-          git pull origin development
+          git reset --hard origin/development
           npm ci
           npm run build
           pm2 restart fitnote-frontend-dev
